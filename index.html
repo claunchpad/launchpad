@@ -50,6 +50,7 @@
             }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-indigo-600 selection:text-white">
 
@@ -795,6 +796,9 @@
         // =====================================================================
         const STATE_KEY = 'launchpad_v4_live_gemini';
         const GEMINI_KEY_STORAGE = 'launchpad_gemini_api_key';
+ const SUPABASE_URL = 'https://msblvlxabrmusnugoutj.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_19BCMMageg0ZSKFZtgIPrQ_DwArnYt4';
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         const defaultState = {
             users: [
