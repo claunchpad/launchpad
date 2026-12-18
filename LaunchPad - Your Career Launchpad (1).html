@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchPad — Your Career Launchpad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: { 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .card-shadow {
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+        }
+        .calendar-cell { min-height: 76px; }
+        @media (max-width: 640px) { .calendar-cell { min-height: 54px; } }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        @media print {
+            body * { visibility: hidden; }
+            #printableCVArea, #printableCVArea * { visibility: visible; }
+            #printableCVArea {
+                position: absolute; left: 0; top: 0; width: 100%;
+                box-shadow: none !important; border: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-600 selection:text-white">
+
+    <!-- Top Utility Strip with High-Visibility Gemini Key Button -->
+    <div class="bg-slate-950 text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <button onclick="openGeminiKeyModal()" id="apiKeyStatusBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-sm cursor-pointer">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                    <span id="apiKeyStatusText">Connect Live Gemini Key</span>
+                </button>
+                <span id="workspaceModeLabel" class="hidden sm:inline text-slate-400 font-medium">Student Mode</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openMonetizationModal()" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-medium transition cursor-pointer">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                    <span>Monetization Blueprint</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+                <!-- Editable Brand Name -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-600 flex items-center justify-center shadow-sm shrink-0">
+                            <i data-lucide="rocket" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="brandNameDisplay" contenteditable="true" spellcheck="false"
+                                    title="Click to rename your brand"
+                                    class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 outline-none focus:bg-indigo-50 focus:px-2 rounded-lg transition cursor-text">LaunchPad</span>
+                                <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold border border-slate-200">Edit</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 font-medium">Your Career Launchpad</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Auth Trigger -->
+                    <div class="lg:hidden flex items-center gap-1.5">
+                        <button onclick="openAuthModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="user-circle" class="w-4 h-4"></i>
+                            <span id="authBtnMobileText">Sign In</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Navigation -->
+                <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1 lg:pb-0">
+                    <!-- STUDENT NAVIGATION -->
+                    <nav id="studentNav" class="flex items-center gap-1" aria-label="Student Modules">
+                        <button onclick="switchTab('foryou')" id="nav-foryou" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                            <span>For You</span>
+                        </button>
+                        <button onclick="switchTab('cv')" id="nav-cv" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            <span>AI CV Builder</span>
+                        </button>
+                        <button onclick="switchTab('skillgap')" id="nav-skillgap" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                            <span>Skill Gap Analyzer</span>
+                        </button>
+                        <button onclick="switchTab('mentors')" id="nav-mentors" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            <span>Mentors & Hiring</span>
+                        </button>
+                        <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                            <span>Calendar</span>
+                            <span id="navCalBadgeStudent" class="hidden px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-bold">0</span>
+                        </button>
+                    </nav>
+
+                    <!-- PARTNER NAVIGATION (UNIFIED PROFESSOR / EMPLOYER) -->
+                    <nav id="partnerNav" class="hidden flex items-center gap-1" aria-label="Partner Modules">
+                        <button onclick="switchTab('partner-dashboard')" id="nav-partner-dashboard" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                            <span>Partner Dashboard & Talent</span>
+                        </button>
+                        <button onclick="switchTab('partner-inbox')" id="nav-partner-inbox" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+                            <span>Inbox & Requests</span>
+                            <span id="navInboxBadgePartner" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+                        </button>
+                        <button onclick="switchTab('partner-calendar')" id="nav-partner-calendar" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i>
+                            <span>Calendar & Scheduler</span>
+                        </button>
+                    </nav>
+
+                    <!-- Desktop Auth Controls -->
+                    <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200 shrink-0">
+                        <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-sm flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="user-circle" class="w-4 h-4"></i>
+                            <span id="authBtnDesktopText">Sign Up / Log In</span>
+                        </button>
+                        <button onclick="logoutUser()" id="logoutBtnDesktop" title="Log Out" class="hidden p-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition cursor-pointer">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+
+        <!-- ================================================================= -->
+        <!-- STUDENT MODE: 1. FOR YOU DASHBOARD                                -->
+        <!-- ================================================================= -->
+        <section id="module-foryou" class="module-section space-y-6">
+            <div id="guestBanner" class="hidden bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 card-shadow flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Career Bridge Platform</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Welcome to <span class="brand-inline">LaunchPad</span></h1>
+                    <p class="text-sm text-slate-300 mt-1 max-w-xl">Sign up as a <strong>Student</strong> (<code class="text-emerald-300">LP-STU-XXXX</code>) or as a <strong>Partner — Professor / Employer</strong> (<code class="text-indigo-300">LP-PRT-XXXX</code>). No OTP required after signup.</p>
+                </div>
+                <button onclick="openAuthModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0 cursor-pointer">Create Free ID / Log In</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div id="stuAvatar" class="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 font-bold text-lg flex items-center justify-center shrink-0">LP</div>
+                                <div>
+                                    <h2 id="stuName" class="font-bold text-base text-slate-900">Guest Student</h2>
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mt-0.5">Student Account</span>
+                                </div>
+                            </div>
+                            <button onclick="logoutUser()" id="stuLogoutBtn" class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Log out</button>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">LaunchPad ID</span>
+                                <span id="stuIdBadge" class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">—</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">College / Org</span>
+                                <span id="stuOrg" class="font-semibold text-slate-900 truncate max-w-[160px]">—</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">Target Role</span>
+                                <span id="stuTargetRole" class="font-semibold text-slate-900 truncate max-w-[160px]">—</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">Email</span>
+                                <span id="stuEmail" class="text-slate-700 truncate max-w-[160px]">—</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openAuthModal()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold transition cursor-pointer">Switch Account</button>
+                            <button onclick="switchTab('cv')" class="py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition cursor-pointer">Update CV</button>
+                        </div>
+                    </div>
+
+                    <!-- Readiness Score Card -->
+                    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-6 card-shadow border border-emerald-500/30 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Hiring Readiness</span>
+                                <h3 class="text-xl font-bold mt-0.5">Scorecard Badge</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex flex-col items-center justify-center">
+                                <span id="fyReadinessScore" class="text-xl font-extrabold text-emerald-400 leading-none">--%</span>
+                                <span class="text-[9px] uppercase tracking-wider text-slate-300 mt-0.5">Ready</span>
+                            </div>
+                        </div>
+                        <p id="fyReadinessNote" class="text-xs text-slate-300 leading-relaxed">Run Skill Gap Analyzer to calculate your score. Completing courses boosts it by +4% each.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="downloadScorecardPNG()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>PNG Card</span>
+                            </button>
+                            <button onclick="switchTab('skillgap')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition cursor-pointer">Skill Gap</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Upcoming Interviews Sync -->
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Synced with Calendar</span>
+                                <h3 class="text-lg font-bold text-slate-900">Upcoming Interviews & Sessions</h3>
+                            </div>
+                            <button onclick="switchTab('calendar')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">Open Calendar →</button>
+                        </div>
+                        <div id="fyUpcomingInterviews" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Active Learning Plan -->
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Personal Roadmap</span>
+                                <h3 class="text-lg font-bold text-slate-900">Active Learning Plan</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="fyLearningBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 / 0 Done</span>
+                                <button onclick="switchTab('skillgap')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">+ Add Course</button>
+                            </div>
+                        </div>
+                        <div id="fyLearningList" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Saved CV Summary -->
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">ATS Portfolio</span>
+                                <h3 class="text-lg font-bold text-slate-900">Saved AI-Generated CV</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="printSavedCV()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                    <span>Print / PDF</span>
+                                </button>
+                                <button onclick="switchTab('cv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold transition cursor-pointer">Edit</button>
+                            </div>
+                        </div>
+                        <div id="fySavedCV"></div>
+                    </div>
+
+                    <!-- Sent Pitches Log -->
+                    <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="text-lg font-bold text-slate-900">Sent Pitches & Partner Responses</h3>
+                            <button onclick="switchTab('mentors')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">Pitch a Partner →</button>
+                        </div>
+                        <div id="fyPitchesLog" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STUDENT MODE: 2. AI CV BUILDER                                    -->
+        <!-- ================================================================= -->
+        <section id="module-cv" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Student Tool</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">AI Dynamic CV Builder</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-slate-500 font-medium">Quick Fill:</span>
+                    <button onclick="fillSampleCV('med')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer">Medical Grad</button>
+                    <button onclick="fillSampleCV('tech')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">Tech Grad</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                            <input type="text" id="cvName" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Role *</label>
+                            <input type="text" id="cvRole" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Degree & College</label>
+                        <input type="text" id="cvDegree" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Skills (Comma-separated)</label>
+                        <input type="text" id="cvSkills" placeholder="Python, Clinical Research, ECG, Communication" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Raw Experience, Postings & Projects *</label>
+                        <textarea id="cvRawNotes" rows="5" placeholder="Paste rough notes here..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></textarea>
+                    </div>
+                    <button onclick="generateDynamicCV()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Generate ATS CV & Sync to Talent Pool</span>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 min-h-[420px] flex flex-col justify-between">
+                    <div id="printableCVArea">
+                        <div id="cvOutputContainer" class="text-center py-16 text-sm text-slate-500">Fill your biodata or click <strong>Quick Fill</strong> to generate your executive CV.</div>
+                    </div>
+                    <div id="cvActionsBar" class="hidden pt-4 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">✓ Synced to For You & Partner Talent Feed</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyCVText()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold cursor-pointer">Copy Text</button>
+                            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">Print / Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STUDENT MODE: 3. SKILL GAP ANALYZER                               -->
+        <!-- ================================================================= -->
+        <section id="module-skillgap" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Student Tool</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Skill Gap Analyzer & Scorecard</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="fillSkillGapSample('med')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer">Med → Clinical Trials</button>
+                    <button onclick="fillSkillGapSample('tech')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">Tech → AI Engineer</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                    <input type="text" id="sgName" placeholder="e.g., Varssha" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Current Skills & Degree</label>
+                    <input type="text" id="sgSkills" placeholder="MBBS, Python, Research..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Target Role</label>
+                    <input type="text" id="sgRole" placeholder="Clinical Trials Physician" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div class="md:col-span-2">
+                    <button onclick="analyzeSkillGaps()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition cursor-pointer">Analyze</button>
+                </div>
+            </div>
+
+            <div id="skillGapOutput" class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 text-center text-sm text-slate-500">
+                Enter your skills and target role to calculate your <strong>Hiring Readiness %</strong>, download a <strong>1080×1080 PNG Scorecard</strong>, and add Free/Paid certifications to your plan.
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STUDENT MODE: 4. MENTORS & HIRING (+ LIVE / SMART STAR COACH)     -->
+        <!-- ================================================================= -->
+        <section id="module-mentors" class="module-section hidden space-y-6">
+            <div class="border-b border-slate-200 pb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Unified Partner Directory</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Mentors & Hiring Partners</h2>
+                </div>
+                <button onclick="openGeminiKeyModal()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span id="coachEngineBadge">Engine: Smart Local</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: 24/7 AI STAR Mock Interview Coach -->
+                <div class="lg:col-span-5 bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden flex flex-col h-[540px]">
+                    <div class="bg-slate-900 text-white p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                                <i data-lucide="bot" class="w-5 h-5 text-emerald-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm">AI STAR Interview Coach</h3>
+                                <p id="coachSubtitle" class="text-[11px] text-emerald-300">Catches clarifying questions & off-topic answers</p>
+                            </div>
+                        </div>
+                        <button onclick="resetCoach()" class="text-xs text-slate-300 hover:text-white underline cursor-pointer">Reset</button>
+                    </div>
+                    <div class="bg-slate-50 px-3 py-2 border-b border-slate-200 flex gap-1.5 overflow-x-auto">
+                        <button onclick="startMockInterview('medical')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-500 whitespace-nowrap cursor-pointer">Medical Mock</button>
+                        <button onclick="startMockInterview('tech')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-500 whitespace-nowrap cursor-pointer">Tech / Product Mock</button>
+                    </div>
+                    <div id="coachChat" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50/50 text-xs sm:text-sm">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-700 leading-relaxed">
+                            Click <strong>Medical Mock</strong> or <strong>Tech / Product Mock</strong> above to start a 3-question interview. If you don't understand a question, just ask!
+                        </div>
+                    </div>
+                    <form onsubmit="handleCoachSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+                        <input type="text" id="coachInput" placeholder="Type your STAR answer (or ask for help)..." class="flex-grow px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                        <button type="submit" id="coachSendBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white cursor-pointer disabled:opacity-50">
+                            <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Verified Partners Directory -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">Verified Partners (Professors & Employers)</h3>
+                    <div id="partnerDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STUDENT MODE: 5. CALENDAR & SCHEDULE                              -->
+        <!-- ================================================================= -->
+        <section id="module-calendar" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Synced Schedule</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Calendar & Interviews</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                    <span id="studentCalMonthLabel" class="text-sm font-bold text-slate-900 min-w-[140px] text-center">December 2026</span>
+                    <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-200">
+                    <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-500 uppercase pb-2 border-b border-slate-100">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div id="studentCalendarGrid" class="grid grid-cols-7 gap-1 pt-2"></div>
+                </div>
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-base text-slate-900">Your Scheduled Sessions</h3>
+                    <div id="studentEventsList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PARTNER MODE (UNIFIED PROF / EMPLOYER): 1. DASHBOARD & TALENT     -->
+        <!-- ================================================================= -->
+        <section id="module-partner-dashboard" class="module-section hidden space-y-6">
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <div id="prtAvatar" class="w-14 h-14 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-bold text-xl flex items-center justify-center shrink-0">DM</div>
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-1">Partner • Mentor & Recruiter</span>
+                        <h1 id="prtName" class="text-2xl font-extrabold">Dr. Meenakshi Mehta</h1>
+                        <p id="prtMeta" class="text-xs text-slate-300 mt-0.5">Head of Clinical Research & Hiring • Apollo Academic Center</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-xs space-y-1">
+                        <div>ID: <strong id="prtId" class="font-mono text-emerald-300">LP-PRT-2001</strong></div>
+                        <div class="text-slate-300" id="prtContact">dr.mehta@demo.com • +91 98400 22334</div>
+                    </div>
+                    <button onclick="openSchedulerModal()" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>+ Schedule Session</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Direct Recruitment</span>
+                        <h2 class="text-xl font-bold text-slate-900">Smart Talent Feed</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-xs font-semibold text-slate-700">Min Match: <span id="prtThresholdVal" class="text-indigo-600 font-bold">30%</span></label>
+                        <input type="range" id="prtThresholdSlider" min="0" max="90" step="5" value="30"
+                            oninput="document.getElementById('prtThresholdVal').textContent = this.value + '%'; renderPartnerTalentFeed();"
+                            class="w-28 accent-indigo-600 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-9">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Search Candidates by Required Skills (Comma-separated)</label>
+                        <input type="text" id="prtSkillSearch" value="Clinical Research, Python, Emergency Triage, Communication"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                    </div>
+                    <div class="md:col-span-3">
+                        <button onclick="renderPartnerTalentFeed()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition cursor-pointer">Rank Candidates</button>
+                    </div>
+                </div>
+
+                <div id="partnerTalentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PARTNER MODE: 2. INBOX & REQUESTS                                 -->
+        <!-- ================================================================= -->
+        <section id="module-partner-inbox" class="module-section hidden space-y-6">
+            <div class="border-b border-slate-200 pb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Partner Workspace</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Inbox & Student Requests</h2>
+                </div>
+                <button onclick="openSchedulerModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold cursor-pointer">+ New Interview / Call</button>
+            </div>
+            <div id="partnerInboxContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PARTNER MODE: 3. CALENDAR & SCHEDULER                             -->
+        <!-- ================================================================= -->
+        <section id="module-partner-calendar" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Partner Workspace</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Calendar & Interview Scheduler</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1">
+                        <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                        <span id="partnerCalMonthLabel" class="text-sm font-bold text-slate-900 min-w-[140px] text-center">December 2026</span>
+                        <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                    <button onclick="openSchedulerModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>+ Schedule New Interview / Session</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-200">
+                    <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-500 uppercase pb-2 border-b border-slate-100">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div id="partnerCalendarGrid" class="grid grid-cols-7 gap-1 pt-2"></div>
+                </div>
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-base text-slate-900">Upcoming Schedule</h3>
+                    <div id="partnerEventsList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+            <div>
+                <span class="text-base font-extrabold text-white brand-inline">LaunchPad</span>
+                <p class="text-emerald-400 font-medium">Your Career Launchpad • Persisted locally in your browser</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer">Switch Role (Student / Partner)</button>
+                <button onclick="openMonetizationModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer">Monetization</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-emerald-500/40 flex items-center gap-2 text-xs sm:text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toastMsg">Done</span>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL: CONNECT LIVE GEMINI API KEY                                -->
+    <!-- ================================================================= -->
+    <div id="geminiKeyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="document.getElementById('geminiKeyModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Google AI Studio</span>
+                <h3 class="text-xl font-extrabold text-slate-900">Connect Live Gemini Key</h3>
+                <p class="text-xs text-slate-500 mt-1">Paste your free key from <strong>aistudio.google.com/apikey</strong>. It is saved only inside your own browser (<code>localStorage</code>) and never hardcoded in the file.</p>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key</label>
+                    <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono focus:outline-none focus:border-indigo-600">
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="saveGeminiKey()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">Save & Connect</button>
+                    <button onclick="clearGeminiKey()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 font-semibold text-xs transition cursor-pointer">Clear Key</button>
+                </div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900">
+                <strong>Tip:</strong> Without a key, LaunchPad runs its upgraded Smart Local STAR Coach. With a key, it connects directly to <code>gemini-3-flash-preview</code> for real AI interview grading.
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL: SIGN UP / LOG IN (STUDENT vs PARTNER)                      -->
+    <!-- ================================================================= -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">LaunchPad Accounts</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Sign Up / Log In</h3>
+            </div>
+
+            <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="toggleAuthMode('login')" id="authTabLogin" class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer">Log In</button>
+                <button onclick="toggleAuthMode('signup')" id="authTabSignup" class="py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">Create New Account</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">LaunchPad ID or Email *</label>
+                    <input type="text" id="loginId" required placeholder="LP-STU-1001 or dr.mehta@demo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password *</label>
+                    <input type="password" id="loginPass" required placeholder="demo123" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition cursor-pointer">Log In</button>
+
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Instant Demo Logins (Password: <code>demo123</code>)</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="quickLogin('LP-STU-1001')" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-left text-xs cursor-pointer">
+                            <strong>Student Mode</strong><br>
+                            <span class="font-mono text-[11px]">LP-STU-1001 (varssha@demo.com)</span>
+                        </button>
+                        <button type="button" onclick="quickLogin('LP-PRT-2001')" class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-left text-xs cursor-pointer">
+                            <strong>Partner (Prof / Employer)</strong><br>
+                            <span class="font-mono text-[11px]">LP-PRT-2001 (dr.mehta@demo.com)</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <form id="signupForm" onsubmit="handleSignup(event)" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Select Role:</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="suRole" value="Student" checked onchange="toggleSignupExtraLabel()" class="sr-only peer">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 text-xs font-bold peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 transition">Student (LP-STU-XXXX)</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="suRole" value="Partner" onchange="toggleSignupExtraLabel()" class="sr-only peer">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 text-xs font-bold peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition">Partner (Prof / Employer)</div>
+                        </label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label><input type="text" id="suName" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label><input type="tel" id="suPhone" required placeholder="+91 98765 43210" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                </div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Email *</label><input type="email" id="suEmail" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">College / Organization *</label><input type="text" id="suOrg" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label id="suExtraLabel" class="block text-xs font-semibold text-slate-700 mb-1">Target Role *</label><input type="text" id="suExtra" required placeholder="e.g., Clinical Resident" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                </div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Set Password *</label><input type="password" id="suPass" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">Generate Permanent ID & Sign Up</button>
+            </form>
+
+            <div id="signupSuccess" class="hidden text-center py-4 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-7 h-7"></i></div>
+                <h4 class="text-xl font-bold text-slate-900">Account Created!</h4>
+                <p class="text-xs text-slate-600">Save your permanent LaunchPad ID to log in anytime:</p>
+                <div id="generatedIdBox" class="font-mono text-2xl font-extrabold text-indigo-700 bg-indigo-50 border-2 border-indigo-200 rounded-xl py-3"></div>
+                <button onclick="closeAuthModal()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm cursor-pointer">Continue to Workspace</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: INTERVIEW / SESSION SCHEDULER -->
+    <div id="schedulerModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="closeSchedulerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Calendar Sync</span>
+                <h3 class="text-xl font-extrabold text-slate-900">Schedule Interview / Session</h3>
+            </div>
+            <form onsubmit="submitScheduledEvent(event)" class="space-y-3">
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Select Student *</label><select id="schedStudent" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></select></div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label><input type="date" id="schedDate" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Start Time *</label><input type="time" id="schedTime" required value="15:00" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Duration</label><select id="schedDuration" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm"><option value="15 min">15 min</option><option value="30 min" selected>30 min</option><option value="45 min">45 min</option><option value="60 min">60 min</option></select></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Session Type</label><select id="schedType" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm"><option value="Technical Interview">Technical Interview</option><option value="Mentorship Call">Mentorship Call</option><option value="Portfolio Review">Portfolio Review</option></select></div>
+                </div>
+                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Meeting Link / Location</label><input type="text" id="schedLink" placeholder="https://meet.google.com/abc-xyz" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer">Save & Sync to Both Calendars</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW CANDIDATE CV -->
+    <div id="viewCvModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="document.getElementById('viewCvModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div id="viewCvModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: STUDENT PITCH TO PARTNER -->
+    <div id="pitchModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="document.getElementById('pitchModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <h3 id="pitchModalTitle" class="text-xl font-bold text-slate-900">Send Pitch</h3>
+            <p class="text-xs text-slate-500">Routes directly to this Partner's Inbox.</p>
+            <textarea id="pitchModalBody" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-indigo-600"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="document.getElementById('pitchModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold cursor-pointer">Cancel</button>
+                <button onclick="confirmPitch()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">Send Pitch</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: MONETIZATION BLUEPRINT -->
+    <div id="monetizationModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 card-shadow border border-slate-200 relative space-y-4">
+            <button onclick="document.getElementById('monetizationModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Revenue Calculator</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Monetization Blueprint (USD + INR)</h3>
+            </div>
+            <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap justify-between items-center border-b border-slate-700 pb-3">
+                    <span class="text-sm font-semibold">Projected Monthly Revenue</span>
+                    <div class="text-right">
+                        <div id="mrrUsd" class="text-2xl font-extrabold">$6,390 / mo</div>
+                        <div id="mrrInr" class="text-xs font-semibold text-emerald-400">≈ ₹5,36,760 / mo</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div><div class="flex justify-between mb-1"><span>Partners ($99/mo):</span><strong id="vEmp" class="text-emerald-400">30</strong></div><input type="range" id="sEmp" min="5" max="200" value="30" oninput="calcMRR()" class="w-full accent-emerald-400"></div>
+                    <div><div class="flex justify-between mb-1"><span>Pro Students ($12/mo):</span><strong id="vStu" class="text-emerald-400">200</strong></div><input type="range" id="sStu" min="20" max="2000" step="10" value="200" oninput="calcMRR()" class="w-full accent-emerald-400"></div>
+                    <div><div class="flex justify-between mb-1"><span>Mentorship Fee ($5/call):</span><strong id="vSes" class="text-emerald-400">120</strong></div><input type="range" id="sSes" min="10" max="1000" step="10" value="120" oninput="calcMRR()" class="w-full accent-emerald-400"></div>
+                    <div><div class="flex justify-between mb-1"><span>Affiliates ($15 avg):</span><strong id="vAff" class="text-emerald-400">28</strong></div><input type="range" id="sAff" min="5" max="500" value="28" oninput="calcMRR()" class="w-full accent-emerald-400"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. PERSISTED STATE & GEMINI API KEY MANAGEMENT (localStorage)
+        // =====================================================================
+        const STATE_KEY = 'launchpad_v4_live_gemini';
+        const GEMINI_KEY_STORAGE = 'launchpad_gemini_api_key';
+
+        const defaultState = {
+            users: [
+                { id: 'LP-STU-1001', role: 'Student', name: 'Varssha Nair', email: 'varssha@demo.com', phone: '+91 98401 11223', org: 'Coimbatore Medical College', extra: 'Junior Clinical Resident', password: 'demo123' },
+                { id: 'LP-PRT-2001', role: 'Partner', name: 'Dr. Meenakshi Mehta', email: 'dr.mehta@demo.com', phone: '+91 98400 22334', org: 'Apollo Academic Center', extra: 'Head of Clinical Research & Hiring', password: 'demo123' },
+                { id: 'LP-PRT-2002', role: 'Partner', name: 'Vikramaditya Rao', email: 'vikram@vanguardtech.io', phone: '+91 98405 55667', org: 'Vanguard Tech Ventures', extra: 'Visiting Professor & Hiring Lead', password: 'demo123' }
+            ],
+            currentUserId: 'LP-STU-1001',
+            savedCVs: {
+                'LP-STU-1001': {
+                    name: 'Varssha Nair', role: 'Junior Clinical Resident', degree: 'Final Year MBBS • Coimbatore Medical College',
+                    summary: 'Dedicated final-year medical student combining acute casualty triage experience with Python-driven clinical research audits.',
+                    bullets: ['Assisted in 35+ emergency triage cases and acute diagnostic workups during casualty postings.', 'Organized rural diabetes screening outreach reaching 280+ patients.', 'Applied Python & Excel to audit clinical outcomes data.'],
+                    skills: ['Emergency Triage', 'ECG Interpretation', 'Clinical Research', 'Python', 'Communication']
+                }
+            },
+            extraCandidates: [
+                { id: 'LP-STU-1002', name: 'Rohan Deshmukh', role: 'Healthcare AI Engineer', degree: 'B.Tech CS • IIT Madras', summary: 'Built predictive triage pipelines in Python and clinical decision APIs.', bullets: ['Reduced simulated triage wait time by 32% with ML classifier.'], skills: ['Python', 'Machine Learning', 'SQL', 'Clinical Data Analytics', 'Communication'] },
+                { id: 'LP-STU-1003', name: 'Ananya Sundar', role: 'Clinical Trials Associate', degree: 'B.Pharm • Manipal Academy', summary: 'Trained in ICH-GCP regulatory guidelines and pharmacovigilance database auditing.', bullets: ['Reviewed 40+ Phase III trial case report forms for compliance.'], skills: ['Clinical Research', 'ICH-GCP', 'Biostatistics', 'Medical Writing'] }
+            ],
+            readinessReports: {
+                'LP-STU-1001': { studentName: 'Varssha Nair', dreamRole: 'Clinical Trials Physician', baseScore: 72, readinessScore: 72, verifiedSkills: ['Emergency Triage', 'Clinical Research', 'Python'], nextCert: 'Good Clinical Practice (ICH-GCP) — NIDA / WHO' }
+            },
+            learningPlans: {
+                'LP-STU-1001': [{ id: 'c1', title: 'Good Clinical Practice (ICH-GCP)', provider: 'NIDA / WHO', costType: 'Free', duration: '2 Weeks', completed: false }]
+            },
+            messages: [
+                { id: 'm1', fromId: 'LP-STU-1001', fromName: 'Varssha Nair', toId: 'LP-PRT-2001', toName: 'Dr. Meenakshi Mehta', body: 'Dear Dr. Mehta, I am a final-year MBBS student sharing my LaunchPad CV for clinical research mentorship and fellowship openings.', status: 'Pending', timestamp: 'Dec 17, 2026' }
+            ],
+            events: [
+                { id: 'ev1', studentId: 'LP-STU-1001', studentName: 'Varssha Nair', partnerId: 'LP-PRT-2001', partnerName: 'Dr. Meenakshi Mehta', date: '2026-12-22', time: '15:00', duration: '30 min', type: 'Portfolio Review', link: 'https://meet.google.com/lpd-rev-2026', status: 'Pending' }
+            ]
+        };
+
+        let state = (() => {
+            try { const raw = localStorage.getItem(STATE_KEY); return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultState)); }
+            catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+        })();
+
+        function save() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {} }
+        function getGeminiKey() { try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; } }
+        function openGeminiKeyModal() {
+            document.getElementById('geminiKeyInput').value = getGeminiKey();
+            document.getElementById('geminiKeyModal').classList.remove('hidden');
+        }
+        function saveGeminiKey() {
+            const key = document.getElementById('geminiKeyInput').value.trim();
+            if (!key) { toast('Please paste your API key first.'); return; }
+            localStorage.setItem(GEMINI_KEY_STORAGE, key);
+            document.getElementById('geminiKeyModal').classList.add('hidden');
+            updateGeminiKeyUI();
+            toast('Live Gemini AI Connected!');
+        }
+        function clearGeminiKey() {
+            localStorage.removeItem(GEMINI_KEY_STORAGE);
+            document.getElementById('geminiKeyInput').value = '';
+            updateGeminiKeyUI();
+            toast('API Key cleared. Switched to Smart Local Coach.');
+        }
+        function updateGeminiKeyUI() {
+            const hasKey = Boolean(getGeminiKey());
+            const btn = document.getElementById('apiKeyStatusBtn');
+            const txt = document.getElementById('apiKeyStatusText');
+            const badge = document.getElementById('coachEngineBadge');
+            if (hasKey) {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-semibold transition cursor-pointer';
+                txt.textContent = 'Live AI Connected';
+                if (badge) badge.textContent = 'Engine: Live Gemini AI';
+            } else {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-sm cursor-pointer';
+                txt.textContent = 'Connect Live Gemini Key';
+                if (badge) badge.textContent = 'Engine: Smart Local';
+            }
+        }
+
+        function curUser() { return state.users.find(u => u.id === state.currentUserId) || null; }
+        function esc(s) { return s ? String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : ''; }
+        function toast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        document.getElementById('brandNameDisplay').addEventListener('input', e => {
+            const name = e.target.innerText.trim() || 'LaunchPad';
+            document.querySelectorAll('.brand-inline').forEach(el => el.textContent = name);
+        });
+
+        // =====================================================================
+        // 2. ROLE-BASED WORKSPACE SWITCHING
+        // =====================================================================
+        let calYear = 2026, calMonth = 11;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.module-section').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(`module-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(b => {
+                b.className = 'nav-tab flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition text-slate-700 hover:bg-slate-100 cursor-pointer';
+            });
+            const active = document.getElementById(`nav-${tabId}`);
+            if (active) active.className = 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white shadow-sm cursor-pointer';
+
+            if (tabId === 'foryou') renderStudentDashboard();
+            if (tabId === 'mentors') renderPartnerDirectory();
+            if (tabId === 'calendar') renderCalendarView('student');
+            if (tabId === 'partner-dashboard') renderPartnerDashboard();
+            if (tabId === 'partner-inbox') renderPartnerInbox();
+            if (tabId === 'partner-calendar') renderCalendarView('partner');
+            lucide.createIcons();
+        }
+
+        function applyRoleUI() {
+            const u = curUser();
+            const isPartner = u && u.role === 'Partner';
+            document.getElementById('studentNav').classList.toggle('hidden', isPartner);
+            document.getElementById('partnerNav').classList.toggle('hidden', !isPartner);
+            document.getElementById('workspaceModeLabel').textContent = isPartner ? 'Partner Mode (Mentor & Recruiter)' : 'Student Mode';
+
+            const dBtn = document.getElementById('authBtnDesktopText');
+            const mBtn = document.getElementById('authBtnMobileText');
+            const lo = document.getElementById('logoutBtnDesktop');
+            if (u) { dBtn.textContent = `${u.name.split(' ')[0]} • ${u.id}`; mBtn.textContent = u.id; lo.classList.remove('hidden'); }
+            else { dBtn.textContent = 'Sign Up / Log In'; mBtn.textContent = 'Sign In'; lo.classList.add('hidden'); }
+
+            const partnerPending = isPartner ? state.messages.filter(m => m.toId === u.id && m.status === 'Pending').length : 0;
+            const pb = document.getElementById('navInboxBadgePartner');
+            pb.textContent = partnerPending; pb.classList.toggle('hidden', partnerPending === 0);
+
+            const stuPendingEv = (u && !isPartner) ? state.events.filter(ev => ev.studentId === u.id && ev.status === 'Pending').length : 0;
+            const sb = document.getElementById('navCalBadgeStudent');
+            sb.textContent = stuPendingEv; sb.classList.toggle('hidden', stuPendingEv === 0);
+
+            updateGeminiKeyUI();
+            switchTab(isPartner ? 'partner-dashboard' : 'foryou');
+        }
+
+        // =====================================================================
+        // 3. AUTHENTICATION
+        // =====================================================================
+        function openAuthModal() { document.getElementById('signupSuccess').classList.add('hidden'); toggleAuthMode('login'); document.getElementById('authModal').classList.remove('hidden'); }
+        function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+        function toggleAuthMode(mode) {
+            document.getElementById('signupSuccess').classList.add('hidden');
+            const isLogin = mode === 'login';
+            document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+            document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+            document.getElementById('authTabLogin').className = isLogin ? 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer' : 'py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+            document.getElementById('authTabSignup').className = !isLogin ? 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer' : 'py-2 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+        }
+        function toggleSignupExtraLabel() {
+            const role = document.querySelector('input[name="suRole"]:checked').value;
+            document.getElementById('suExtraLabel').textContent = role === 'Partner' ? 'Role / Department *' : 'Target Role *';
+            document.getElementById('suExtra').placeholder = role === 'Partner' ? 'e.g., Professor / HR Lead' : 'e.g., Clinical Resident';
+        }
+        function genId(role) {
+            const prefix = role === 'Partner' ? 'LP-PRT-' : 'LP-STU-';
+            let id; do { id = prefix + Math.floor(1000 + Math.random() * 9000); } while (state.users.some(u => u.id === id));
+            return id;
+        }
+        function handleSignup(e) {
+            e.preventDefault();
+            const role = document.querySelector('input[name="suRole"]:checked').value;
+            const email = document.getElementById('suEmail').value.trim().toLowerCase();
+            if (state.users.some(u => u.email.toLowerCase() === email)) { toast('Email already registered. Please log in.'); return; }
+            const id = genId(role);
+            state.users.push({ id, role, name: document.getElementById('suName').value.trim(), phone: document.getElementById('suPhone').value.trim(), email, org: document.getElementById('suOrg').value.trim(), extra: document.getElementById('suExtra').value.trim(), password: document.getElementById('suPass').value });
+            state.currentUserId = id; save();
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('generatedIdBox').textContent = id;
+            document.getElementById('signupSuccess').classList.remove('hidden');
+            applyRoleUI(); toast(`Account created! ID: ${id}`);
+        }
+        function handleLogin(e) {
+            e.preventDefault();
+            const ident = document.getElementById('loginId').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+            const u = state.users.find(x => (x.id.toLowerCase() === ident || x.email.toLowerCase() === ident) && x.password === pass);
+            if (!u) { toast('Invalid LaunchPad ID/Email or Password.'); return; }
+            state.currentUserId = u.id; save(); closeAuthModal(); applyRoleUI(); toast(`Welcome back, ${u.name}!`);
+        }
+        function quickLogin(id) { document.getElementById('loginId').value = id; document.getElementById('loginPass').value = 'demo123'; handleLogin(new Event('submit')); }
+        function logoutUser() { state.currentUserId = null; save(); applyRoleUI(); toast('Logged out.'); }
+
+        // =====================================================================
+        // 4. STUDENT DASHBOARD ("FOR YOU")
+        // =====================================================================
+        function renderStudentDashboard() {
+            const u = curUser();
+            document.getElementById('guestBanner').classList.toggle('hidden', !!u);
+            document.getElementById('stuLogoutBtn').classList.toggle('hidden', !u);
+            if (!u) {
+                document.getElementById('stuName').textContent = 'Guest Student';
+                document.getElementById('stuIdBadge').textContent = 'Not Signed In';
+                document.getElementById('stuOrg').textContent = '—'; document.getElementById('stuTargetRole').textContent = '—'; document.getElementById('stuEmail').textContent = '—';
+                document.getElementById('fyUpcomingInterviews').innerHTML = `<p class="text-xs text-slate-500">Sign in to view scheduled interviews.</p>`;
+                document.getElementById('fyLearningList').innerHTML = `<p class="text-xs text-slate-500">Sign in to save courses.</p>`;
+                document.getElementById('fySavedCV').innerHTML = `<p class="text-xs text-slate-500">Sign in to save your CV.</p>`;
+                document.getElementById('fyPitchesLog').innerHTML = `<p class="text-xs text-slate-500">Sign in to track pitches.</p>`;
+                return;
+            }
+            document.getElementById('stuAvatar').textContent = u.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('stuName').textContent = u.name; document.getElementById('stuIdBadge').textContent = u.id;
+            document.getElementById('stuOrg').textContent = u.org; document.getElementById('stuTargetRole').textContent = u.extra || '—'; document.getElementById('stuEmail').textContent = u.email;
+
+            const myEvents = state.events.filter(ev => ev.studentId === u.id).sort((a, b) => a.date.localeCompare(b.date));
+            document.getElementById('fyUpcomingInterviews').innerHTML = myEvents.length ? myEvents.slice(0, 3).map(ev => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                    <div><strong class="text-slate-900">${esc(ev.type)} with ${esc(ev.partnerName)}</strong><p class="text-slate-500">${esc(ev.date)} at ${esc(ev.time)} (${esc(ev.duration)})</p></div>
+                    <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${statusBadge(ev.status)}">${esc(ev.status)}</span>
+                </div>`).join('') : `<p class="text-xs text-slate-500">No upcoming interviews yet.</p>`;
+
+            const plan = state.learningPlans[u.id] || [];
+            const done = plan.filter(c => c.completed).length;
+            document.getElementById('fyLearningBadge').textContent = `${done} / ${plan.length} Done`;
+
+            const report = state.readinessReports[u.id];
+            if (report) {
+                const boosted = Math.min(99, (report.baseScore || report.readinessScore) + done * 4);
+                report.readinessScore = boosted;
+                document.getElementById('fyReadinessScore').textContent = `${boosted}%`;
+                document.getElementById('fyReadinessNote').textContent = `Target: ${report.dreamRole} (+${done * 4}% boost from completed courses).`;
+            }
+
+            document.getElementById('fyLearningList').innerHTML = plan.length ? plan.map(c => `
+                <label class="flex items-center justify-between gap-2 p-3 rounded-xl border cursor-pointer ${c.completed ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" ${c.completed ? 'checked' : ''} onchange="toggleCourseDone('${c.id}')" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                        <div><span class="text-xs font-bold block ${c.completed ? 'line-through text-slate-500' : 'text-slate-900'}">${esc(c.title)}</span><span class="text-[11px] text-slate-500">${esc(c.provider)} • ${esc(c.duration)}</span></div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${c.completed ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-700'}">${c.completed ? '+4% Boost' : esc(c.costType)}</span>
+                </label>`).join('') : `<p class="text-xs text-slate-500">No courses added yet. Open Skill Gap Analyzer to add courses.</p>`;
+
+            const cv = state.savedCVs[u.id];
+            document.getElementById('fySavedCV').innerHTML = cv ? `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                    <div class="flex justify-between"><strong>${esc(cv.name)}</strong><span class="text-indigo-600 font-semibold">${esc(cv.role)}</span></div>
+                    <p class="text-slate-600">${esc(cv.summary)}</p>
+                    <div class="flex flex-wrap gap-1 pt-1">${(cv.skills || []).map(s => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-medium">${esc(s)}</span>`).join('')}</div>
+                </div>` : `<p class="text-xs text-slate-500">No CV saved yet. Use AI CV Builder to create yours.</p>`;
+
+            const pitches = state.messages.filter(m => m.fromId === u.id);
+            document.getElementById('fyPitchesLog').innerHTML = pitches.length ? pitches.map(m => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                    <div><strong class="text-slate-900">To: ${esc(m.toName)}</strong><p class="text-slate-600 line-clamp-1">${esc(m.body)}</p></div>
+                    <span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] ${statusBadge(m.status)}">${esc(m.status)}</span>
+                </div>`).join('') : `<p class="text-xs text-slate-500">No pitches sent yet.</p>`;
+        }
+
+        function toggleCourseDone(cid) {
+            const u = curUser(); if (!u) return;
+            const c = (state.learningPlans[u.id] || []).find(x => x.id === cid); if (!c) return;
+            c.completed = !c.completed; save(); renderStudentDashboard();
+            toast(c.completed ? 'Course completed! Readiness Score boosted +4%.' : 'Updated course status.');
+        }
+
+        function printSavedCV() {
+            const u = curUser(); if (!u || !state.savedCVs[u.id]) { toast('Generate a CV first.'); return; }
+            renderCVPreview(state.savedCVs[u.id]); switchTab('cv'); setTimeout(() => window.print(), 250);
+        }
+
+        // =====================================================================
+        // 5. AI CV BUILDER
+        // =====================================================================
+        let lastCVText = '';
+        function fillSampleCV(t) {
+            if (t === 'med') {
+                document.getElementById('cvName').value = 'Varssha Nair'; document.getElementById('cvRole').value = 'Junior Clinical Resident';
+                document.getElementById('cvDegree').value = 'Final Year MBBS • Coimbatore Medical College';
+                document.getElementById('cvSkills').value = 'Emergency Triage, ECG Interpretation, Clinical Research, Python, Communication';
+                document.getElementById('cvRawNotes').value = 'Completed casualty and internal medicine ward postings. Assisted in 35+ emergency triage cases. Organized rural diabetes screening outreach for 280+ patients. Audited clinical outcomes data using Python.';
+            } else {
+                document.getElementById('cvName').value = 'Karthik Subramanian'; document.getElementById('cvRole').value = 'Full-Stack & AI Engineer';
+                document.getElementById('cvDegree').value = 'B.E. CS • PSG College of Technology';
+                document.getElementById('cvSkills').value = 'Python, React, SQL, Machine Learning, Communication';
+                document.getElementById('cvRawNotes').value = 'Built an AI resume triage web app with 92% match accuracy. Interned building Python APIs and SQL dashboards. Led campus coding club of 100 students.';
+            }
+        }
+        function renderCVPreview(cv) {
+            document.getElementById('cvOutputContainer').innerHTML = `
+                <div class="space-y-4 text-left">
+                    <div class="border-b-2 border-slate-900 pb-3 flex flex-wrap justify-between items-baseline gap-2">
+                        <div><h3 class="text-2xl font-extrabold text-slate-900">${esc(cv.name)}</h3><p class="text-sm font-semibold text-indigo-600">${esc(cv.role)}</p></div>
+                        <span class="text-xs font-medium text-slate-600">${esc(cv.degree)}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${esc(cv.summary)}</p>
+                    <ul class="space-y-1.5 text-sm text-slate-800">${cv.bullets.map(b => `<li>• ${esc(b)}</li>`).join('')}</ul>
+                    <div class="flex flex-wrap gap-1.5 pt-2">${cv.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">${esc(s)}</span>`).join('')}</div>
+                </div>`;
+            document.getElementById('cvActionsBar').classList.remove('hidden');
+        }
+        function generateDynamicCV() {
+            const name = document.getElementById('cvName').value.trim();
+            const role = document.getElementById('cvRole').value.trim() || 'Graduate Associate';
+            const degree = document.getElementById('cvDegree').value.trim() || 'Final Year Student';
+            const skills = document.getElementById('cvSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+            const raw = document.getElementById('cvRawNotes').value.trim();
+            if (!name || !raw) { toast('Please enter your Name and Raw Experience.'); return; }
+            const bullets = raw.split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 6).map(s => s.endsWith('.') ? s : s + '.');
+            const cv = { name, role, degree, summary: `${degree} candidate targeting ${role}. Skilled in ${skills.slice(0, 4).join(', ')}.`, bullets, skills: skills.length ? skills : ['Communication', 'Research'] };
+            renderCVPreview(cv);
+            lastCVText = `${name} — ${role} (${degree})\n\n${cv.summary}\n\n${bullets.map(b => '• ' + b).join('\n')}\n\nSkills: ${cv.skills.join(', ')}`;
+            const u = curUser(); if (u) { state.savedCVs[u.id] = cv; save(); toast('CV generated & synced to Partner Talent Feed!'); }
+        }
+        function copyCVText() { const ta = document.createElement('textarea'); ta.value = lastCVText; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('CV text copied!'); }
+
+        // =====================================================================
+        // 6. SKILL GAP ANALYZER + 1080x1080 PNG SCORECARD
+        // =====================================================================
+        const coursesDB = [
+            { id: 'c1', title: 'Good Clinical Practice (ICH-GCP)', provider: 'NIDA / WHO', costType: 'Free', duration: '2 Weeks', kw: ['clinical', 'trials', 'mbbs', 'med'] },
+            { id: 'c2', title: 'Clinical Research Foundations', provider: 'Harvard Online / edX', costType: 'Paid', duration: '6 Weeks', kw: ['clinical', 'research', 'trials'] },
+            { id: 'c3', title: 'Python for Data Science & AI', provider: 'IBM / Coursera', costType: 'Free', duration: '4 Weeks', kw: ['python', 'ai', 'data', 'tech'] },
+            { id: 'c4', title: 'Google Data Analytics Certificate', provider: 'Google Career Certs', costType: 'Paid', duration: '3 Months', kw: ['data', 'analytics', 'sql', 'product'] },
+            { id: 'c5', title: 'CS50 Intro to AI with Python', provider: 'Harvard / edX', costType: 'Free', duration: '7 Weeks', kw: ['ai', 'python', 'engineer', 'tech'] },
+            { id: 'c6', title: 'AI in Healthcare Specialization', provider: 'Stanford / Coursera', costType: 'Paid', duration: '8 Weeks', kw: ['ai', 'health', 'clinical', 'med'] }
+        ];
+        let activeReport = null;
+        function fillSkillGapSample(type) {
+            const u = curUser(); document.getElementById('sgName').value = u ? u.name : 'Varssha Nair';
+            if (type === 'med') { document.getElementById('sgSkills').value = 'MBBS, Emergency Triage, Python, Excel'; document.getElementById('sgRole').value = 'Clinical Trials Physician'; }
+            else { document.getElementById('sgSkills').value = 'Python, HTML, Communication, Git'; document.getElementById('sgRole').value = 'AI Software Engineer'; }
+            analyzeSkillGaps();
+        }
+        function analyzeSkillGaps() {
+            const name = document.getElementById('sgName').value.trim() || curUser()?.name || 'Student';
+            const skills = document.getElementById('sgSkills').value.trim(); const role = document.getElementById('sgRole').value.trim();
+            if (!skills || !role) { toast('Enter your skills and target role.'); return; }
+            const tokens = skills.split(',').map(s => s.trim()).filter(Boolean);
+            const score = Math.min(92, Math.max(52, 50 + tokens.length * 7));
+            const low = `${skills} ${role}`.toLowerCase();
+            const recs = coursesDB.map(c => ({ ...c, h: c.kw.filter(k => low.includes(k)).length })).sort((a, b) => b.h - a.h);
+            activeReport = { studentName: name, dreamRole: role, baseScore: score, readinessScore: score, verifiedSkills: tokens.slice(0, 4), nextCert: `${recs[0].title} (${recs[0].provider})`, recs };
+            const u = curUser(); if (u) { state.readinessReports[u.id] = activeReport; save(); }
+            renderSkillGap('all');
+        }
+        function renderSkillGap(filter) {
+            if (!activeReport) return;
+            const r = activeReport;
+            const list = r.recs.filter(c => filter === 'all' ? true : filter === 'free' ? c.costType === 'Free' : c.costType === 'Paid');
+            document.getElementById('skillGapOutput').innerHTML = `
+                <div class="space-y-6 text-left">
+                    <div class="rounded-2xl bg-gradient-to-br from-slate-950 to-indigo-950 text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Share My Readiness Score</span>
+                            <h3 class="text-2xl font-extrabold">${esc(r.studentName)} — ${r.readinessScore}% Ready</h3>
+                            <p class="text-xs text-indigo-200">Target Role: <strong>${esc(r.dreamRole)}</strong></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="downloadScorecardPNG()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer">Download PNG (1080×1080)</button>
+                            <button onclick="copyLinkedIn()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs cursor-pointer">Copy LinkedIn Post</button>
+                            <button onclick="shareSocial('wa')" class="px-3 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs cursor-pointer">WhatsApp</button>
+                            <button onclick="shareSocial('x')" class="px-3 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs cursor-pointer">X</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-lg text-slate-900">Recommended Global Certifications</h4>
+                        <div class="flex gap-1.5">
+                            <button onclick="renderSkillGap('all')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${filter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100'}">All</button>
+                            <button onclick="renderSkillGap('free')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${filter === 'free' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800'}">Free Only</button>
+                            <button onclick="renderSkillGap('paid')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${filter === 'paid' ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-800'}">Paid</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${list.map(c => `
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="flex justify-between text-[11px] font-bold mb-1"><span class="text-indigo-700">${esc(c.provider)}</span><span class="${c.costType === 'Free' ? 'text-emerald-700' : 'text-amber-700'}">${esc(c.costType)}</span></div>
+                                    <h5 class="font-bold text-sm text-slate-900">${esc(c.title)}</h5>
+                                    <p class="text-xs text-slate-500 mt-1">${esc(c.duration)}</p>
+                                </div>
+                                <button onclick="addCourse('${c.id}')" class="w-full py-2 rounded-xl bg-white hover:bg-slate-900 hover:text-white border border-slate-300 text-xs font-bold transition cursor-pointer">+ Add to Plan</button>
+                            </div>`).join('')}
+                    </div>
+                </div>`;
+        }
+        function addCourse(cid) {
+            const u = curUser(); if (!u) { toast('Sign in first.'); openAuthModal(); return; }
+            const c = coursesDB.find(x => x.id === cid); if (!c) return;
+            if (!state.learningPlans[u.id]) state.learningPlans[u.id] = [];
+            if (state.learningPlans[u.id].some(x => x.id === cid)) { toast('Already in your plan!'); return; }
+            state.learningPlans[u.id].push({ ...c, completed: false }); save();
+            toast(`Added "${c.title}" to your For You tab!`);
+        }
+        function downloadScorecardPNG() {
+            const u = curUser(); const r = activeReport || (u ? state.readinessReports[u.id] : null);
+            if (!r) { toast('Run Skill Gap Analyzer first.'); return; }
+            const brand = document.getElementById('brandNameDisplay').innerText.trim() || 'LaunchPad';
+            const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
+            const ctx = cv.getContext('2d');
+            const g = ctx.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, '#020617'); g.addColorStop(1, '#1E1B4B');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+            ctx.strokeStyle = '#10B981'; ctx.lineWidth = 4; ctx.strokeRect(56, 56, 968, 968);
+            ctx.fillStyle = '#34D399'; ctx.font = 'bold 26px Inter, sans-serif'; ctx.fillText('VERIFIED CAREER READINESS SCORECARD', 100, 140);
+            ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 60px Inter, sans-serif'; ctx.fillText(r.studentName, 100, 240);
+            ctx.fillStyle = '#A5B4FC'; ctx.font = '600 28px Inter, sans-serif'; ctx.fillText(`Target: ${r.dreamRole}`, 100, 295);
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(250, 490, 125, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#10B981'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(250, 490, 125, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (r.readinessScore / 100)); ctx.stroke();
+            ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 70px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${r.readinessScore}%`, 250, 512);
+            ctx.fillStyle = '#34D399'; ctx.font = 'bold 20px Inter, sans-serif'; ctx.fillText('READY', 250, 550); ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('NEXT MILESTONE', 100, 740);
+            ctx.fillStyle = '#34D399'; ctx.font = '600 26px Inter, sans-serif'; ctx.fillText(r.nextCert || 'Global Certification', 100, 790);
+            ctx.fillStyle = '#94A3B8'; ctx.font = '500 22px Inter, sans-serif'; ctx.fillText(`${brand} • Your Career Launchpad`, 100, 960);
+            const a = document.createElement('a'); a.download = `${r.studentName.replace(/\s+/g, '_')}_Scorecard.png`; a.href = cv.toDataURL(); a.click();
+            toast('1080×1080 Scorecard PNG downloaded!');
+        }
+        function copyLinkedIn() {
+            if (!activeReport) return;
+            const t = `I scored ${activeReport.readinessScore}% Hiring Ready for ${activeReport.dreamRole} on LaunchPad! Next certification: ${activeReport.nextCert} #CareerLaunchpad`;
+            const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            toast('LinkedIn post copied!');
+        }
+        function shareSocial(p) {
+            if (!activeReport) return;
+            const txt = encodeURIComponent(`I scored ${activeReport.readinessScore}% Hiring Ready for ${activeReport.dreamRole} on LaunchPad!`);
+            window.open(p === 'wa' ? `https://api.whatsapp.com/send?text=${txt}` : `https://twitter.com/intent/tweet?text=${txt}`, '_blank');
+        }
+
+        // =====================================================================
+        // 7. PARTNER DIRECTORY + UPGRADED HYBRID AI STAR INTERVIEW COACH
+        // =====================================================================
+        function renderPartnerDirectory() {
+            const partners = state.users.filter(u => u.role === 'Partner');
+            document.getElementById('partnerDirectoryGrid').innerHTML = partners.map(p => `
+                <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">Verified Partner</span>
+                        <h4 class="font-bold text-base text-slate-900">${esc(p.name)}</h4>
+                        <p class="text-xs font-semibold text-slate-700 mt-0.5">${esc(p.extra)}</p>
+                        <p class="text-xs text-slate-500">${esc(p.org)}</p>
+                    </div>
+                    <button onclick="openPitchModal('${p.id}', '${esc(p.name)}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition cursor-pointer">Send Pitch / Request</button>
+                </div>`).join('');
+        }
+        let pitchTarget = null;
+        function openPitchModal(id, name) {
+            if (!curUser()) { toast('Sign in first to pitch a Partner.'); openAuthModal(); return; }
+            pitchTarget = { id, name };
+            document.getElementById('pitchModalTitle').textContent = `Pitch ${name}`;
+            document.getElementById('pitchModalBody').value = `Dear ${name}, please review my LaunchPad CV for mentorship or open opportunities.`;
+            document.getElementById('pitchModal').classList.remove('hidden');
+        }
+        function confirmPitch() {
+            const u = curUser(); const body = document.getElementById('pitchModalBody').value.trim();
+            if (!u || !pitchTarget || !body) return;
+            state.messages.unshift({ id: 'm-' + Date.now(), fromId: u.id, fromName: u.name, toId: pitchTarget.id, toName: pitchTarget.name, body, status: 'Pending', timestamp: new Date().toLocaleDateString() });
+            save(); document.getElementById('pitchModal').classList.add('hidden');
+            toast(`Pitch sent to ${pitchTarget.name}'s Inbox!`);
+        }
+
+        // Upgraded Hybrid STAR Mock Interview Coach
+        let coachState = { active: false, track: 'medical', idx: 0 };
+        const qBank = {
+            medical: [
+                'Q1/3: Describe a busy ward or casualty situation where you had to prioritize tasks using STAR.',
+                'Q2/3: Tell me about a time you explained difficult news or a tough result to a patient or family.',
+                'Q3/3: Share a clinical protocol or handoff improvement you supported.'
+            ],
+            tech: [
+                'Q1/3: Describe a tough bug or tight deadline you solved using STAR.',
+                'Q2/3: Share a project where you balanced user needs with technical limitations.',
+                'Q3/3: Tell me about a time you showed leadership without being asked.'
+            ]
+        };
+        const qHints = {
+            medical: [
+                'Think about a moment when multiple patients needed attention at once. State the Situation, what Action you took to triage/prioritize, and the Result (e.g., all vitals stabilized within 15 minutes).',
+                'Interviewers look for empathy, clarity, and professionalism—NOT jokes. Explain how you broke down the facts kindly, checked understanding, and offered next steps.',
+                'Describe one small checklist, note format, or communication step you used so the next shift had zero missed details.'
+            ],
+            tech: [
+                'Pick one specific bug or deadline. Explain what broke (Situation), how you debugged/built the fix (Action), and the measurable outcome (Result, e.g., cut load time by 30%).',
+                'Mention a trade-off you made (speed vs. features) and how the final user benefited.',
+                'Explain how you stepped up to organize teammates, write docs, or unblock a task on your own initiative.'
+            ]
+        };
+
+        function resetCoach() {
+            coachState.active = false;
+            document.getElementById('coachChat').innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-600">Reset! Click <strong>Medical Mock</strong> or <strong>Tech / Product Mock</strong> above to start again.</div>`;
+        }
+        function startMockInterview(track) {
+            coachState = { active: true, track, idx: 0 };
+            const chat = document.getElementById('coachChat');
+            chat.innerHTML += `<div class="bg-white border border-slate-200 rounded-2xl p-3"><strong>${track === 'medical' ? 'Medical' : 'Tech'} Mock Started:</strong><br>${qBank[track][0]}</div>`;
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function appendCoachBubble(html) {
+            const chat = document.getElementById('coachChat');
+            chat.innerHTML += `<div class="bg-white border border-slate-200 rounded-2xl p-3 leading-relaxed">${html}</div>`;
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        async function handleCoachSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('coachInput');
+            const sendBtn = document.getElementById('coachSendBtn');
+            const txt = inp.value.trim();
+            if (!txt) return;
+            inp.value = '';
+
+            const chat = document.getElementById('coachChat');
+            chat.innerHTML += `<div class="flex justify-end"><div class="bg-slate-900 text-white rounded-2xl p-3 max-w-[85%]">${esc(txt)}</div></div>`;
+            chat.scrollTop = chat.scrollHeight;
+
+            if (!coachState.active) {
+                appendCoachBubble('Click <strong>Medical Mock</strong> or <strong>Tech / Product Mock</strong> above to start a practice interview!');
+                return;
+            }
+
+            const currentQ = qBank[coachState.track][coachState.idx];
+            const apiKey = getGeminiKey();
+
+            // 1. LIVE GEMINI API MODE (if user connected their key)
+            if (apiKey) {
+                const loadingId = 'loading-' + Date.now();
+                chat.innerHTML += `<div id="${loadingId}" class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-500 italic">Thinking with Live Gemini AI...</div>`;
+                chat.scrollTop = chat.scrollHeight;
+                sendBtn.disabled = true;
+
+                try {
+                    const systemInstruction = `You are a strict, supportive career & medical interview coach evaluating answers using the STAR framework (Situation, Task, Action, Result).
+Rules:
+1. If the user asks a clarifying question (e.g., "what do you mean?", "I don't understand", "give me an example"), DO NOT score them and DO NOT advance to the next question. Clearly explain the question with a brief example and ask them to try again. Set "advance": false.
+2. If the user gives a joke, sarcastic, unethical, off-topic, or very low-effort answer (e.g., "bunking classes", "laugh to make them happy" for bad medical news), give a realistic score of 1 or 2 out of 10 with honest, constructive coaching feedback. Set "advance": false so they can retry.
+3. For genuine interview answers, score accurately out of 10 based on STAR structure, relevance, empathy/professionalism, and quantified results. Set "advance": true.
+Reply ONLY in valid JSON with keys: {"score": number|null, "feedback": string, "advance": boolean}.`;
+
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: systemInstruction }] },
+                            contents: [{ parts: [{ text: `Track: ${coachState.track}\nInterview Question: ${currentQ}\nCandidate Reply: ${txt}` }] }],
+                            generationConfig: { responseMimeType: 'application/json' }
+                        })
+                    });
+
+                    const loader = document.getElementById(loadingId);
+                    if (loader) loader.remove();
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+                    const parsed = JSON.parse(rawText);
+
+                    let html = '';
+                    if (parsed.score !== null && parsed.score !== undefined) {
+                        const badgeColor = parsed.score >= 7 ? 'text-emerald-700' : parsed.score >= 4 ? 'text-amber-700' : 'text-rose-700';
+                        html += `<span class="font-bold ${badgeColor}">STAR Score: ${parsed.score}/10</span> — `;
+                    } else {
+                        html += `<span class="font-bold text-indigo-700">Coach Tip:</span> `;
+                    }
+                    html += esc(parsed.feedback || 'Please try elaborating with the STAR method.');
+
+                    if (parsed.advance) {
+                        coachState.idx++;
+                        const nextQ = qBank[coachState.track][coachState.idx];
+                        if (nextQ) {
+                            html += `<br><br><strong>Next:</strong> ${esc(nextQ)}`;
+                        } else {
+                            html += `<br><br><strong>Interview Complete!</strong> Click a mock button above to practice again.`;
+                            coachState.active = false;
+                        }
+                    } else {
+                        html += `<br><br><span class="text-xs text-slate-500">Try answering <strong>Q${coachState.idx + 1}/3</strong> again when you're ready!</span>`;
+                    }
+                    appendCoachBubble(html);
+                } catch (err) {
+                    const loader = document.getElementById(loadingId);
+                    if (loader) loader.remove();
+                    appendCoachBubble(`<span class="font-bold text-rose-700">API Error (${esc(err.message)}):</span> Check that your Gemini API key is valid and active (wait ~60s after creating a new key).`);
+                } finally {
+                    sendBtn.disabled = false;
+                }
+                return;
+            }
+
+            // 2. UPGRADED SMART LOCAL FALLBACK (No API Key Needed)
+            const lower = txt.toLowerCase();
+
+            // Detect clarifying questions
+            if (/(what do you mean|what do u mean|don'?t understand|don understand|explain|clarify|help|example|\?)/i.test(lower)) {
+                appendCoachBubble(`<span class="font-bold text-indigo-700">No problem! Here's what I mean:</span><br>${esc(qHints[coachState.track][coachState.idx])}<br><br><span class="text-xs text-slate-500">Take another shot at <strong>Q${coachState.idx + 1}/3</strong> whenever you're ready!</span>`);
+                return;
+            }
+
+            // Detect off-topic, jokes, red-flag answers, or ultra-short replies
+            const words = lower.split(/\s+/).filter(Boolean);
+            const redFlags = /(bunk|skip|cheat|laugh|joke|meme|sleep|nap|ignore|idk|don'?t know|nothing|pass|yolo|haha|lol)/i.test(lower);
+            if (redFlags || words.length < 5) {
+                const reason = redFlags
+                    ? 'That sounds off-topic or unprofessional for a real interview setting (especially in a sensitive patient/work scenario).'
+                    : 'Your answer is too short to evaluate.';
+                appendCoachBubble(`<span class="font-bold text-rose-700">STAR Score: ${redFlags ? '1' : '2'}/10</span> — ${reason} Try describing a real Situation, your specific Action, and the Result.<br><br><span class="text-xs text-slate-500">Let's retry <strong>Q${coachState.idx + 1}/3</strong>!</span>`);
+                return;
+            }
+
+            // Genuine STAR evaluation
+            let sc = 3;
+            const hasSit = /(when|during|while|shift|ward|project|deadline|team|patient|bug|once)/i.test(lower);
+            const hasAct = /(i |my |triaged|checked|explained|built|fixed|organized|supported|communicated|listened|prioritized|resolved)/i.test(lower);
+            const hasRes = /(\d|%|result|outcome|improved|reduced|stabilized|saved|resolved|completed|happy|understood|successful|faster)/i.test(lower);
+            if (hasSit) sc += 2;
+            if (hasAct) sc += 2;
+            if (hasRes) sc += 2;
+            if (words.length >= 18) sc += 1;
+            sc = Math.min(10, sc);
+
+            const missing = [];
+            if (!hasSit) missing.push('Situation context');
+            if (!hasAct) missing.push('clear Action ("I did...")');
+            if (!hasRes) missing.push('measurable Result');
+
+            coachState.idx++;
+            const next = qBank[coachState.track][coachState.idx];
+            const color = sc >= 7 ? 'text-emerald-700' : 'text-amber-700';
+            const fb = missing.length ? `Good try! To raise your score, add: <strong>${missing.join(', ')}</strong>.` : 'Strong STAR structure with clear ownership and outcome!';
+            appendCoachBubble(`<span class="font-bold ${color}">STAR Score: ${sc}/10</span> — ${fb}${next ? '<br><br><strong>Next:</strong> ' + esc(next) : '<br><br><strong>Interview Complete!</strong> Click a mock track to practice again.'}`);
+            if (!next) coachState.active = false;
+        }
+
+        // =====================================================================
+        // 8. PARTNER MODE: DASHBOARD, TALENT FEED & INBOX
+        // =====================================================================
+        function getAllCandidates() {
+            const list = [];
+            Object.entries(state.savedCVs).forEach(([id, cv]) => list.push({ id, ...cv }));
+            state.extraCandidates.forEach(c => { if (!list.some(x => x.id === c.id)) list.push(c); });
+            return list;
+        }
+        function renderPartnerDashboard() {
+            const u = curUser(); if (!u) return;
+            document.getElementById('prtAvatar').textContent = u.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('prtName').textContent = u.name;
+            document.getElementById('prtMeta').textContent = `${u.extra} • ${u.org}`;
+            document.getElementById('prtId').textContent = u.id;
+            document.getElementById('prtContact').textContent = `${u.email} • ${u.phone}`;
+            renderPartnerTalentFeed();
+        }
+        function renderPartnerTalentFeed() {
+            const req = document.getElementById('prtSkillSearch').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+            const min = +document.getElementById('prtThresholdSlider').value;
+            const cands = getAllCandidates().map(c => {
+                const low = c.skills.map(s => s.toLowerCase());
+                let hits = 0; req.forEach(r => { if (low.some(s => s.includes(r) || r.includes(s))) hits++; });
+                const score = req.length ? Math.min(99, Math.max(25, Math.round((hits / req.length) * 95))) : 80;
+                return { ...c, score };
+            }).filter(c => c.score >= min).sort((a, b) => b.score - a.score);
+
+            document.getElementById('partnerTalentGrid').innerHTML = cands.length ? cands.map(c => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-1">
+                            <div><h4 class="font-bold text-sm text-slate-900">${esc(c.name)}</h4><p class="text-[11px] text-indigo-600 font-semibold">${esc(c.role)}</p></div>
+                            <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${c.score >= 70 ? 'bg-emerald-500 text-slate-950' : 'bg-indigo-600 text-white'}">${c.score}%</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">${esc(c.degree)}</p>
+                        <div class="flex flex-wrap gap-1">${c.skills.slice(0, 4).map(s => `<span class="text-[10px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200">${esc(s)}</span>`).join('')}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="viewCandidateCV('${c.id}')" class="py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold cursor-pointer">View CV</button>
+                        <button onclick="openSchedulerModal('${c.id}')" class="py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold cursor-pointer">Schedule Interview</button>
+                    </div>
+                </div>`).join('') : `<p class="col-span-full text-center text-sm text-slate-500 py-8">No candidates match ≥ ${min}%.</p>`;
+        }
+        function viewCandidateCV(id) {
+            const c = getAllCandidates().find(x => x.id === id); if (!c) return;
+            document.getElementById('viewCvModalBody').innerHTML = `
+                <div class="space-y-3">
+                    <h3 class="text-2xl font-extrabold text-slate-900">${esc(c.name)}</h3>
+                    <p class="text-sm font-semibold text-indigo-600">${esc(c.role)} • ${esc(c.degree)}</p>
+                    <p class="text-sm text-slate-700">${esc(c.summary)}</p>
+                    <ul class="text-sm text-slate-800 space-y-1">${(c.bullets || []).map(b => `<li>• ${esc(b)}</li>`).join('')}</ul>
+                    <div class="flex flex-wrap gap-1.5 pt-2">${c.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">${esc(s)}</span>`).join('')}</div>
+                    <div class="pt-3"><button onclick="document.getElementById('viewCvModal').classList.add('hidden'); openSchedulerModal('${c.id}');" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs cursor-pointer">Schedule Interview with ${esc(c.name)}</button></div>
+                </div>`;
+            document.getElementById('viewCvModal').classList.remove('hidden');
+        }
+        function renderPartnerInbox() {
+            const u = curUser(); if (!u) return;
+            const msgs = state.messages.filter(m => m.toId === u.id);
+            document.getElementById('partnerInboxContainer').innerHTML = msgs.length ? msgs.map(m => `
+                <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div><h4 class="font-bold text-sm text-slate-900">From: ${esc(m.fromName)} <span class="font-mono text-xs text-slate-400">(${esc(m.fromId)})</span></h4><p class="text-xs text-slate-500">${esc(m.timestamp)}</p></div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge(m.status)}">${esc(m.status)}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">${esc(m.body)}</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="updateMsgStatus('${m.id}', 'Endorsed')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">Endorse</button>
+                        <button onclick="updateMsgStatus('${m.id}', 'Accepted'); openSchedulerModal('${m.fromId}');" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer">Accept & Schedule Interview</button>
+                        <button onclick="updateMsgStatus('${m.id}', 'Declined')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs font-semibold cursor-pointer">Decline</button>
+                    </div>
+                </div>`).join('') : `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm text-slate-500">Your inbox is empty.</div>`;
+        }
+        function updateMsgStatus(id, st) { const m = state.messages.find(x => x.id === id); if (!m) return; m.status = st; save(); renderPartnerInbox(); toast(`Request marked as "${st}".`); }
+
+        // =====================================================================
+        // 9. CALENDAR & SCHEDULER
+        // =====================================================================
+        function statusBadge(st) {
+            if (st === 'Confirmed' || st === 'Accepted' || st === 'Endorsed') return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+            if (st === 'Declined' || st === 'Cancelled') return 'bg-rose-100 text-rose-800 border border-rose-200';
+            return 'bg-amber-50 text-amber-800 border border-amber-200';
+        }
+        function changeCalendarMonth(delta) {
+            calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; }
+            const u = curUser(); renderCalendarView(u && u.role === 'Partner' ? 'partner' : 'student');
+        }
+        function renderCalendarView(mode) {
+            const u = curUser();
+            const label = new Date(calYear, calMonth).toLocaleString('default', { month: 'long', year: 'numeric' });
+            document.getElementById(mode === 'partner' ? 'partnerCalMonthLabel' : 'studentCalMonthLabel').textContent = label;
+            const events = u ? state.events.filter(ev => mode === 'partner' ? ev.partnerId === u.id : ev.studentId === u.id) : [];
+            const firstDay = new Date(calYear, calMonth, 1).getDay();
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+            let html = '';
+            for (let i = 0; i < firstDay; i++) html += `<div class="calendar-cell bg-slate-50/60 rounded-lg"></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dayEvs = events.filter(ev => ev.date === dateStr);
+                html += `<div class="calendar-cell p-1.5 rounded-lg border border-slate-200 bg-white flex flex-col gap-1"><span class="text-[11px] font-bold text-slate-600">${d}</span>${dayEvs.map(ev => `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 truncate" title="${esc(ev.type)} ${esc(ev.time)}">${esc(ev.time)} ${esc(ev.type.split(' ')[0])}</div>`).join('')}</div>`;
+            }
+            document.getElementById(mode === 'partner' ? 'partnerCalendarGrid' : 'studentCalendarGrid').innerHTML = html;
+            const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+            const listEl = document.getElementById(mode === 'partner' ? 'partnerEventsList' : 'studentEventsList');
+            listEl.innerHTML = sorted.length ? sorted.map(ev => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                    <div class="flex justify-between items-start gap-2"><div><strong class="text-slate-900">${esc(ev.type)}</strong><p class="text-slate-600">${mode === 'partner' ? 'Student: ' + esc(ev.studentName) : 'Partner: ' + esc(ev.partnerName)}</p></div><span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${statusBadge(ev.status)}">${esc(ev.status)}</span></div>
+                    <p class="font-semibold text-indigo-700">${esc(ev.date)} • ${esc(ev.time)} (${esc(ev.duration)})</p>
+                    ${ev.link ? `<p class="text-slate-500 truncate">Link: ${esc(ev.link)}</p>` : ''}
+                    ${mode === 'student' && ev.status === 'Pending' ? `<div class="flex gap-2 pt-1"><button onclick="updateEventStatus('${ev.id}', 'Confirmed')" class="flex-1 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold cursor-pointer">Confirm</button><button onclick="updateEventStatus('${ev.id}', 'Cancelled')" class="flex-1 py-1.5 rounded-lg bg-slate-200 text-slate-700 font-semibold cursor-pointer">Reschedule</button></div>` : ''}
+                </div>`).join('') : `<p class="text-xs text-slate-500 text-center py-6">No events scheduled yet.</p>`;
+        }
+        function updateEventStatus(evId, st) { const ev = state.events.find(e => e.id === evId); if (!ev) return; ev.status = st; save(); renderCalendarView('student'); toast(`Session status updated to "${st}"!`); }
+        function openSchedulerModal(preselectStudentId = '') {
+            const sel = document.getElementById('schedStudent');
+            sel.innerHTML = getAllCandidates().map(c => `<option value="${c.id}" ${c.id === preselectStudentId ? 'selected' : ''}>${esc(c.name)} (${esc(c.role)})</option>`).join('');
+            document.getElementById('schedDate').value = '2026-12-24';
+            document.getElementById('schedulerModal').classList.remove('hidden');
+        }
+        function closeSchedulerModal() { document.getElementById('schedulerModal').classList.add('hidden'); }
+        function submitScheduledEvent(e) {
+            e.preventDefault(); const u = curUser(); if (!u) return;
+            const stuId = document.getElementById('schedStudent').value;
+            const stu = getAllCandidates().find(c => c.id === stuId);
+            state.events.unshift({ id: 'ev-' + Date.now(), studentId: stuId, studentName: stu ? stu.name : 'Student', partnerId: u.id, partnerName: u.name, date: document.getElementById('schedDate').value, time: document.getElementById('schedTime').value, duration: document.getElementById('schedDuration').value, type: document.getElementById('schedType').value, link: document.getElementById('schedLink').value.trim(), status: 'Pending' });
+            save(); closeSchedulerModal(); renderCalendarView('partner');
+            toast(`Scheduled session with ${stu ? stu.name : 'student'}! Synced to both calendars.`);
+        }
+
+        // Monetization Simulator
+        function openMonetizationModal() { calcMRR(); document.getElementById('monetizationModal').classList.remove('hidden'); }
+        function calcMRR() {
+            const e = +document.getElementById('sEmp').value, s = +document.getElementById('sStu').value, se = +document.getElementById('sSes').value, a = +document.getElementById('sAff').value;
+            document.getElementById('vEmp').textContent = e; document.getElementById('vStu').textContent = s; document.getElementById('vSes').textContent = se; document.getElementById('vAff').textContent = a;
+            const total = e * 99 + s * 12 + se * 5 + a * 15;
+            document.getElementById('mrrUsd').textContent = `$${total.toLocaleString()} / mo`;
+            document.getElementById('mrrInr').textContent = `≈ ₹${(total * 84).toLocaleString('en-IN')} / mo`;
+        }
+
+        applyRoleUI();
+    </script>
+</body>
+</html>
