@@ -7,6 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+  body { background-color: #FAF9F6; color: #1C1917; }
+  header { background: rgba(250, 249, 246, 0.88) !important; backdrop-filter: blur(12px); border-color: #E7E5E4 !important; }
+  .rounded-2xl.bg-white { border: 1px solid #E7E5E4; box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03); transition: transform 0.2s ease, border-color 0.2s ease; }
+  .rounded-2xl.bg-white:hover { border-color: #C5A059; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen font-sans antialiased">
 
@@ -87,40 +93,97 @@
     <main class="max-w-6xl mx-auto w-full p-4 sm:p-6 flex-1 space-y-6">
 
       <!-- SECTION: PROFILE / FOR YOU -->
+            <!-- SECTION: PROFILE / FOR YOU -->
       <section id="sec-profile" class="app-section space-y-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1" id="profRoleBadge">Student Account</p>
-            <h2 class="text-2xl font-bold" id="profName">—</h2>
-            <p class="text-sm text-slate-500" id="profMeta">—</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span id="profIdBadge" class="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-mono font-bold rounded-lg"></span>
-            <button onclick="showSection('cv')" class="px-4 py-1.5 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700">Open AI CV Builder</button>
-          </div>
-        </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white border border-slate-200 rounded-2xl p-6">
-            <h3 class="font-bold mb-2">Saved AI CV</h3>
-            <div id="profCvPreview" class="text-sm text-slate-500">No CV saved yet. Go to AI CV Builder to generate one.</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-6">
-            <h3 class="font-bold mb-2">Quick Actions</h3>
-            <div class="grid gap-2 text-sm">
-              <button onclick="showSection('skills')" class="text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium">Run AI Skill Gap Analysis →</button>
-              <button onclick="showSection('coach')" class="text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium">Start Adaptive Mock Interview →</button>
-              <button onclick="showSection('talent')" class="text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium">Browse Live Student Talent Pool →</button>
+        <!-- COLORFUL EDITORIAL HERO -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-950 text-white p-6 sm:p-8 shadow-xl">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-start sm:items-center gap-4">
+              <div id="profAvatar" class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-600 text-slate-950 font-extrabold text-2xl flex items-center justify-center shadow-lg">
+                LP
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span id="profRoleBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30">Student Account</span>
+                  <span id="profIdBadge" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">LP-STU-0000</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" id="profName">—</h2>
+                <p class="text-sm text-slate-300 mt-0.5" id="profMeta">—</p>
+              </div>
+            </div>
+
+            <!-- Live Stats Strip -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-300">Progress</p>
+                <p id="statRoadmapPct" class="text-lg font-extrabold text-emerald-300">0%</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-300">Skills</p>
+                <p id="statSkillsCount" class="text-lg font-extrabold text-amber-300">0</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-300">Stops</p>
+                <p id="statCoursesDone" class="text-lg font-extrabold text-sky-300">0/0</p>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- SLEEK AUTOMOTIVE-STYLE CAREER ROADMAP -->
+        <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Live Career Route</p>
+              <h3 class="text-lg font-bold text-stone-900">Your Destination Roadmap</h3>
+            </div>
+            <button onclick="showSection('skills')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-stone-900 text-white hover:bg-indigo-700 transition">+ Add Stops via Skill Analyzer</button>
+          </div>
+
+          <!-- Track Container -->
+          <div id="roadmapTrack" class="relative py-6 px-2 overflow-x-auto">
+            <p class="text-sm text-stone-500 py-4 text-center">Your route is empty. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to My Roadmap</strong> on any course to plot your first destination.</p>
+          </div>
+        </div>
+
+        <!-- BOTTOM INFO GRID -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-stone-900">Executive CV Snapshot</h3>
+                <button onclick="showSection('cv')" class="text-xs font-semibold text-indigo-600 hover:underline">Edit CV →</button>
+              </div>
+              <div id="profCvPreview" class="text-sm text-stone-500 leading-relaxed">No CV saved yet. Open the CV Builder to craft yours.</div>
+            </div>
+            <div id="profCvSkills" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-stone-100"></div>
+          </div>
+
+          <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-stone-900 mb-3">Next Steps</h3>
+            <button onclick="showSection('skills')" class="w-full text-left p-3.5 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-100 flex items-center justify-between text-sm font-semibold text-indigo-950 transition">
+              <span>Run Career Readiness Audit</span><span>→</span>
+            </button>
+            <button onclick="showSection('coach')" class="w-full text-left p-3.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 flex items-center justify-between text-sm font-semibold text-emerald-950 transition">
+              <span>Launch Adaptive Interview Coach</span><span>→</span>
+            </button>
+            <button onclick="showSection('talent')" class="w-full text-left p-3.5 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-100 flex items-center justify-between text-sm font-semibold text-amber-950 transition">
+              <span>Explore Live Talent Pool</span><span>→</span>
+            </button>
+          </div>
+        </div>
+
       </section>
 
       <!-- SECTION: AI CV BUILDER -->
       <section id="sec-cv" class="app-section hidden grid lg:grid-cols-2 gap-6">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
           <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">Powered by Gemini AI</p>
+            <p class="text-xs font-bold uppercase text-indigo-600">LaunchPad Engine</p>
             <h2 class="text-xl font-bold">AI ATS CV Builder</h2>
             <p class="text-xs text-slate-500">Your name & college are auto-filled from your profile. Just type rough notes—Gemini polishes them.</p>
           </div>
@@ -129,7 +192,7 @@
           <input id="cvSkills" type="text" placeholder="Skills (comma-separated, e.g. suturing, CPR, Python, SQL)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
           <textarea id="cvRaw" rows="6" placeholder="Write rough notes about your experience, rotations, projects, languages spoken, etc..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
 
-          <button id="cvGenBtn" onclick="generateAICV()" class="w-full bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition">✨ Generate Polished ATS CV & Save</button>
+          <button id="cvGenBtn" onclick="generateAICV()" class="w-full bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition">✨ Craft Executive CV & Save</button>
         </div>
 
         <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
@@ -150,13 +213,13 @@
       <section id="sec-skills" class="app-section hidden space-y-6">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
           <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">Live Gemini Analysis</p>
+            <p class="text-xs font-bold uppercase text-indigo-600">Career Readiness Engine</p>
             <h2 class="text-xl font-bold">Skill Gap Analyzer</h2>
           </div>
           <div class="grid md:grid-cols-3 gap-3">
             <input id="skSkills" type="text" placeholder="Your Current Skills & Degree" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
             <input id="skRole" type="text" placeholder="Target Role (e.g. Surgery Resident, Data Analyst)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            <button id="skBtn" onclick="runSkillAnalyzer()" class="bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm">Analyze with AI</button>
+            <button id="skBtn" onclick="runSkillAnalyzer()" class="bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm">Run Readiness Audit</button>
           </div>
         </div>
 
@@ -324,6 +387,8 @@
       document.getElementById('profName').textContent = user.name;
       document.getElementById('profMeta').textContent = `${user.org} • ${user.email} • ${user.phone}`;
       document.getElementById('profIdBadge').textContent = user.id;
+document.getElementById('profAvatar').textContent = user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+renderRoadmap();
 
       document.getElementById('cvRole').value = user.extra || '';
       document.getElementById('skRole').value = user.extra || '';
@@ -374,7 +439,11 @@
       sk.innerHTML = (cv.skills || []).map(s => `<span class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
 
       document.getElementById('profCvPreview').innerHTML = `<p class="font-semibold text-slate-900">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
-    }
+    document.getElementById('profCvPreview').innerHTML = `<p class="font-semibold text-slate-900">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
+
+   document.getElementById('profCvSkills').innerHTML = (cv.skills || []).map(s => `<span class="text-[11px] bg-stone-100 text-stone-700 font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
+document.getElementById('statSkillsCount').textContent = (cv.skills || []).length;
+ }
 
     async function generateAICV() {
       const role = document.getElementById('cvRole').value.trim() || currentUser.extra || 'Candidate';
@@ -383,7 +452,7 @@
       if (!rawExp) return toast('Write a few rough notes about your experience first.');
 
       const btn = document.getElementById('cvGenBtn');
-      btn.disabled = true; btn.textContent = 'Generating with Gemini AI...';
+      btn.disabled = true; btn.textContent = 'Crafting your CV...';
 
       try {
         const prompt = `You are an elite ATS resume writer. Transform these rough candidate notes into a polished, high-impact CV. Use strong action verbs, clean professional English, and ATS keywords. Do NOT invent fake metrics.
@@ -414,7 +483,7 @@ Raw Experience Notes: ${rawExp}`;
       } catch (err) {
         toast(err.message);
       } finally {
-        btn.disabled = false; btn.textContent = '✨ Generate Polished ATS CV & Save';
+        btn.disabled = false; btn.textContent = '✨ Craft Executive CV & Save';
       }
     }
 
@@ -443,22 +512,41 @@ Target Role: ${role}`;
         document.getElementById('skScoreTitle').textContent = `${currentUser.name} → ${role}`;
         document.getElementById('skScoreNum').textContent = `${parsed.score}%`;
         document.getElementById('skMissingList').innerHTML = (parsed.missing_skills || []).map(m => `<li>${m}</li>`).join('');
-        document.getElementById('skCourses').innerHTML = (parsed.courses || []).map(c => `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col gap-1">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-indigo-600">${c.provider}</span>
-              <span class="${c.type === 'Free' ? 'text-emerald-600' : 'text-amber-600'}">${c.type}</span>
-            </div>
-            <h5 class="font-bold text-slate-900 mt-1">${c.title}</h5>
-            <p class="text-xs text-slate-500">${c.duration}</p>
-            <p class="text-xs text-slate-600 mt-1">${c.why}</p>
-          </div>`).join('');
+        document.getElementById('skCourses').innerHTML = (parsed.courses || []).map(c => {
+  const safeTitle = c.title.replace(/'/g, "\\'");
+  const safeProv = c.provider.replace(/'/g, "\\'");
+  return `
+  <div class="bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+    <div>
+      <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider">
+        <span class="text-[#9A7B3E]">${c.provider}</span>
+        <span class="px-2 py-0.5 rounded-full ${c.type === 'Free' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${c.type}</span>
+      </div>
+      <h5 class="font-bold text-stone-900 mt-2 text-base">${c.title}</h5>
+      <p class="text-xs text-stone-400 mt-0.5">${c.duration}</p>
+      <p class="text-xs text-stone-600 mt-2 leading-relaxed">${c.why}</p>
+    </div>
+    <button onclick="saveCourseToRoadmap('${safeTitle}', '${safeProv}')" class="w-full py-2 rounded-xl border border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white text-xs font-semibold transition">+ Add to My Roadmap</button>
+  </div>`;
+}).join('');
+
       } catch (err) {
         toast(err.message);
       } finally {
-        btn.disabled = false; btn.textContent = 'Analyze with AI';
+        btn.disabled = false; btn.textContent = 'Run Readiness Audit';
       }
     }
+function saveCourseToRoadmap(title, provider) {
+  const key = 'lp_roadmap_' + currentUser.id;
+  const list = JSON.parse(localStorage.getItem(key) || '[]');
+  if (!list.some(item => item.title === title)) {
+    list.push({ title, provider, done: false });
+    localStorage.setItem(key, JSON.stringify(list));
+    toast('Added to your Roadmap!');
+  } else {
+    toast('Already in your Roadmap.');
+  }
+}
 
     // =========================================================================
     // 5. ADAPTIVE MULTI-QUESTION AI INTERVIEW COACH
