@@ -665,6 +665,32 @@ renderRoadmap();
           ? 'nav-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white'
           : 'nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100';
       });
+            // Bulletproof Role-Based Portal Separation
+      const isPartner = (user.role || '').toLowerCase() === 'partner';
+
+      // Match nav buttons by onclick text so class/data-nav mismatches never break it
+      document.querySelectorAll('header button').forEach(btn => {
+        const action = (btn.getAttribute('onclick') || '') + ' ' + btn.textContent;
+        if (action.includes('logout')) return;
+        const isTalentBtn = action.includes("'talent'") || action.includes('Talent Pool') || action.includes('Partner Hub');
+        const isStudentBtn = action.includes("'profile'") || action.includes("'cv'") || action.includes("'skills'") || action.includes("'coach'");
+
+        if (isPartner) {
+          if (isStudentBtn) btn.classList.add('hidden');
+          if (isTalentBtn) {
+            btn.classList.remove('hidden');
+            btn.textContent = 'Partner Hub';
+          }
+        } else {
+          if (isTalentBtn) btn.classList.add('hidden');
+          if (isStudentBtn) btn.classList.remove('hidden');
+        }
+      });
+
+      if (typeof refreshProfileHub === 'function') refreshProfileHub();
+      showSection(isPartner ? 'talent' : 'profile');
+      if (isPartner && typeof renderPartnerHub === 'function') renderPartnerHub();
+
     }
 
     // =========================================================================
