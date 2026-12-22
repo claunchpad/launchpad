@@ -8,16 +8,17 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-  body { background-color: #FAF9F6; color: #1C1917; }
-  header { background: rgba(250, 249, 246, 0.88) !important; backdrop-filter: blur(12px); border-color: #E7E5E4 !important; }
-  .rounded-2xl.bg-white { border: 1px solid #E7E5E4; box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03); transition: transform 0.2s ease, border-color 0.2s ease; }
-  .rounded-2xl.bg-white:hover { border-color: #C5A059; }
-</style>
+    body { background-color: #FAF9F6; color: #1C1917; }
+    header { background: rgba(250, 249, 246, 0.88) !important; backdrop-filter: blur(12px); border-color: #E7E5E4 !important; }
+    .rounded-2xl.bg-white { border: 1px solid #E7E5E4; box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03); transition: transform 0.2s ease, border-color 0.2s ease; }
+    .rounded-2xl.bg-white:hover { border-color: #C5A059; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen font-sans antialiased">
 
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium"></div>
+
   <!-- 1. AUTH-FIRST GATE (Split-Screen Midnight Navy + Gold) -->
   <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#0B132B]">
     <div class="w-full max-w-5xl grid md:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-white">
@@ -76,7 +77,7 @@
         </div>
       </div>
 
-      <!-- RIGHT: LOGIN / SIGNUP CARD (Existing IDs preserved) -->
+      <!-- RIGHT: LOGIN / SIGNUP CARD -->
       <div class="md:col-span-5 p-8 sm:p-10 flex flex-col justify-center bg-white">
         <div class="mb-6">
           <h3 class="text-xl font-bold text-[#0B132B]">Welcome to LaunchPad</h3>
@@ -120,7 +121,6 @@
     </div>
   </div>
 
-  
   <!-- 2. MAIN APP (Visible only after login) -->
   <div id="mainApp" class="hidden min-h-screen flex flex-col">
     <!-- NAVBAR -->
@@ -136,7 +136,7 @@
           <button onclick="showSection('cv')" data-nav="cv" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">AI CV Builder</button>
           <button onclick="showSection('skills')" data-nav="skills" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Skill Analyzer</button>
           <button onclick="showSection('coach')" data-nav="coach" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">AI Coach</button>
-          <button onclick="showSection('talent')" data-nav="talent" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Talent Pool</button>
+          <button onclick="showSection('talent')" data-nav="talent" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Partner Hub</button>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -148,7 +148,7 @@
 
     <main class="max-w-6xl mx-auto w-full p-4 sm:p-6 flex-1 space-y-6">
 
-           <!-- SECTION: PROFILE / FOR YOU (One-Stop Hub) -->
+      <!-- SECTION: PROFILE / FOR YOU (One-Stop Hub) -->
       <section id="sec-profile" class="app-section space-y-6">
 
         <!-- HERO: NETFLIX-STYLE AVATAR + LOGIN DETAILS + LIVE STATS -->
@@ -206,7 +206,7 @@
             <button onclick="showSection('skills')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#0B132B] text-white hover:bg-[#1C2541] transition">+ Add Stops via Skill Analyzer</button>
           </div>
           <div id="roadmapTrack" class="relative py-6 px-2 overflow-x-auto">
-            <p class="text-sm text-slate-500 py-4 text-center">No destinations plotted yet. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to My Roadmap</strong> on any course.</p>
+            <p class="text-sm text-slate-500 py-4 text-center">No destinations plotted yet. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to Profile</strong> on any course.</p>
           </div>
         </div>
 
@@ -243,21 +243,19 @@
             <div id="profTranscripts" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-sm text-slate-500">
               No mock interviews saved yet. Start a session in the Coach tab to log your transcript here.
             </div>
-             <div class="mt-4 pt-4 border-t border-slate-200">
+            <div class="mt-4 pt-4 border-t border-slate-200">
               <p class="text-[10px] font-bold uppercase tracking-widest text-[#F5B700] mb-2">Human Mock Feedback</p>
               <div id="profHumanFeedback" class="space-y-2 text-xs text-slate-500">
                 No human mock feedback logged yet.
               </div>
             </div>
-
           </div>
 
         </div>
 
       </section>
 
-
-            <!-- SECTION: CORPORATE AI CV BUILDER -->
+      <!-- SECTION: CORPORATE AI CV BUILDER -->
       <section id="sec-cv" class="app-section hidden grid lg:grid-cols-12 gap-6">
         <!-- LEFT: STRUCTURED INPUT FORM -->
         <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm">
@@ -346,8 +344,7 @@
         </div>
       </section>
 
-
-            <!-- SECTION: SKILL GAP ANALYZER (Navy + Gold Theme) -->
+      <!-- SECTION: SKILL GAP ANALYZER (Navy + Gold Theme) -->
       <section id="sec-skills" class="app-section hidden space-y-6">
         <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
           <div>
@@ -393,7 +390,7 @@
           </button>
         </div>
 
-        <!-- PANEL 1: AI INTERVIEW COACH (Your existing logic untouched) -->
+        <!-- PANEL 1: AI INTERVIEW COACH -->
         <div id="coachPanelAI" class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col h-[68vh] shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
             <div>
@@ -447,9 +444,7 @@
 
       </section>
 
-      
-
-           <!-- SECTION: STRICTLY PARTNER HUB (Talent Pool + Availability + Calendar) -->
+      <!-- SECTION: STRICTLY PARTNER HUB (Talent Pool + Availability + Calendar) -->
       <section id="sec-talent" class="app-section hidden space-y-6">
 
         <!-- PARTNER HEADER -->
@@ -491,7 +486,7 @@
               <span id="partnerApptCount" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B]">0</span>
             </div>
             <div id="partnerCalendarList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs text-slate-500">
-              No invites or booked mocks yet. Click <strong>Invite to Mock</strong> on any student below.
+              No invites or booked mocks yet. Click <strong>Invite to Mock Interview</strong> on any student below.
             </div>
           </div>
 
@@ -512,13 +507,12 @@
 
       </section>
 
-
     </main>
   </div>
 
   <script>
     // =========================================================================
-    // 1. SUPABASE CONFIG — PASTE YOUR TWO VALUES BELOW
+    // 1. SUPABASE CONFIG
     // =========================================================================
     const SUPABASE_URL = 'https://msblvlxabrmusnugoutj.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_19BCMMageg0ZSKFZtgIPrQ_DwArnYt4';
@@ -527,6 +521,9 @@
     let currentUser = null;
     let coachHistory = [];
     let talentCache = [];
+
+    function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+    function setVal(id, val) { const el = document.getElementById(id); if (el) el.value = val; }
 
     // Helper: Call Vercel Gemini backend (/api/chat)
     async function callGemini(systemText, contents, jsonMode = false) {
@@ -547,6 +544,7 @@
 
     function toast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
       setTimeout(() => el.classList.add('hidden'), 3200);
@@ -559,8 +557,8 @@
       const isLogin = tab === 'login';
       document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
       document.getElementById('signupForm').classList.toggle('hidden', isLogin);
-      document.getElementById('tabLogin').className = isLogin ? 'py-2 rounded-lg bg-white text-slate-900 shadow-sm' : 'py-2 rounded-lg text-slate-500';
-      document.getElementById('tabSignup').className = !isLogin ? 'py-2 rounded-lg bg-white text-slate-900 shadow-sm' : 'py-2 rounded-lg text-slate-500';
+      document.getElementById('tabLogin').className = isLogin ? 'py-2 rounded-lg bg-white text-[#0B132B] shadow-sm' : 'py-2 rounded-lg text-slate-500';
+      document.getElementById('tabSignup').className = !isLogin ? 'py-2 rounded-lg bg-white text-[#0B132B] shadow-sm' : 'py-2 rounded-lg text-slate-500';
     }
 
     function genId(role) {
@@ -612,52 +610,46 @@
     function setLoggedInUser(user) {
       currentUser = user;
       localStorage.setItem('lp_session_id', user.id);
+
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('mainApp').classList.remove('hidden');
 
-      // Auto-populate profile everywhere so user never retypes name/org
-      document.getElementById('navUserBadge').textContent = `${user.name} • ${user.id}`;
-      document.getElementById('profRoleBadge').textContent = user.role + ' Account';
-      document.getElementById('profName').textContent = user.name;
-      document.getElementById('profMeta').textContent = `${user.org} • ${user.email} • ${user.phone}`;
-      document.getElementById('profIdBadge').textContent = user.id;
-document.getElementById('profAvatar').textContent = user.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-renderRoadmap();
+      setText('navUserBadge', `${user.name} • ${user.id}`);
+      setText('profRoleBadge', user.role + ' Account');
+      setText('profName', user.name);
+      setText('profMeta', `${user.org} • ${user.email} • ${user.phone}`);
+      setText('profIdBadge', user.id);
+      setText('profLoginEmail', user.email || '');
+      setText('profLoginPhone', user.phone || '');
+      setText('profAvatar', (user.name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase());
 
-      document.getElementById('cvRole').value = user.extra || '';
-      document.getElementById('skRole').value = user.extra || '';
-      document.getElementById('coachTrack').value = user.extra || 'General Interview';
-      document.getElementById('outCvName').textContent = user.name;
-      document.getElementById('outCvOrg').textContent = user.org;
- // Bulletproof Role-Based Portal Separation
+      setVal('cvRole', user.extra || '');
+      setVal('skRole', user.extra || '');
+      setVal('coachTrack', user.extra || 'General Interview');
+      setText('outCvName', user.name);
+      setText('outCvContact', `${user.org} • ${user.email} • ${user.phone}`);
+
+      // STRICT ROLE-BASED PORTAL SEPARATION
       const isPartner = (user.role || '').toLowerCase() === 'partner';
-
-      // Match nav buttons by onclick text so class/data-nav mismatches never break it
-      document.querySelectorAll('header button').forEach(btn => {
-        const action = (btn.getAttribute('onclick') || '') + ' ' + btn.textContent;
-        if (action.includes('logout')) return;
-        const isTalentBtn = action.includes("'talent'") || action.includes('Talent Pool') || action.includes('Partner Hub');
-        const isStudentBtn = action.includes("'profile'") || action.includes("'cv'") || action.includes("'skills'") || action.includes("'coach'");
-
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const nav = btn.dataset.nav;
         if (isPartner) {
-          if (isStudentBtn) btn.classList.add('hidden');
-          if (isTalentBtn) {
-            btn.classList.remove('hidden');
-            btn.textContent = 'Partner Hub';
-          }
+          btn.classList.toggle('hidden', nav !== 'talent');
+          if (nav === 'talent') btn.textContent = 'Partner Hub';
         } else {
-          if (isTalentBtn) btn.classList.add('hidden');
-          if (isStudentBtn) btn.classList.remove('hidden');
+          btn.classList.toggle('hidden', nav === 'talent');
         }
       });
 
-      if (typeof refreshProfileHub === 'function') refreshProfileHub();
-      showSection(isPartner ? 'talent' : 'profile');
-      if (isPartner && typeof renderPartnerHub === 'function') renderPartnerHub();
-      loadMySavedCV();
-      loadTalentPool();
-      refreshProfileHub();
-          
+      if (isPartner) {
+        showSection('talent');
+        renderPartnerHub();
+      } else {
+        showSection('profile');
+        refreshProfileHub();
+        loadMySavedCV();
+        loadTalentPool();
+      }
     }
 
     function logout() {
@@ -669,49 +661,107 @@ renderRoadmap();
 
     function showSection(name) {
       document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
-      document.getElementById('sec-' + name).classList.remove('hidden');
+      const target = document.getElementById('sec-' + name);
+      if (target) target.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.className = b.dataset.nav === name
           ? 'nav-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white'
           : 'nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100';
+        const isPartner = (currentUser?.role || '').toLowerCase() === 'partner';
+        if (isPartner && b.dataset.nav !== 'talent') b.classList.add('hidden');
+        if (!isPartner && b.dataset.nav === 'talent') b.classList.add('hidden');
       });
-           
-
     }
 
     // =========================================================================
-    // 3. REAL GEMINI AI CV BUILDER (+ SUPABASE SAVE)
+    // 3. ROADMAP (TESLA-STYLE ROUTE)
+    // =========================================================================
+    function renderRoadmap() {
+      if (!currentUser) return;
+      const track = document.getElementById('roadmapTrack');
+      const pctEl = document.getElementById('statRoadmapPct');
+      const key = 'lp_roadmap_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+
+      const doneCount = list.filter(i => i.done).length;
+      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+      if (pctEl) pctEl.textContent = pct + '%';
+
+      if (!track) return;
+      if (!list.length) {
+        track.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No destinations plotted yet. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to Profile</strong> on any course.</p>`;
+        return;
+      }
+
+      track.innerHTML = `
+        <div class="flex items-start gap-6 min-w-max pb-2 relative">
+          <div class="absolute top-5 left-4 right-4 h-1 bg-slate-200 rounded-full z-0">
+            <div class="h-full bg-[#F5B700] rounded-full transition-all" style="width:${pct}%"></div>
+          </div>
+          ${list.map((item, idx) => `
+            <div class="relative z-10 flex flex-col items-center w-44 text-center">
+              <button onclick="toggleRoadmapStop(${idx})" class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-xs shadow-sm transition ${item.done ? 'bg-[#0B132B] border-[#F5B700] text-[#F5B700]' : 'bg-white border-slate-300 text-slate-500 hover:border-[#F5B700]'}">
+                ${item.done ? '✓' : idx + 1}
+              </button>
+              <p class="mt-2.5 text-xs font-bold text-[#0B132B] leading-snug line-clamp-2">${item.title}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">${item.provider || ''}</p>
+              <button onclick="removeRoadmapStop(${idx})" class="text-[10px] text-slate-400 hover:text-rose-600 mt-1">Remove</button>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function toggleRoadmapStop(idx) {
+      const key = 'lp_roadmap_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      if (list[idx]) {
+        list[idx].done = !list[idx].done;
+        localStorage.setItem(key, JSON.stringify(list));
+        renderRoadmap();
+      }
+    }
+
+    function removeRoadmapStop(idx) {
+      const key = 'lp_roadmap_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.splice(idx, 1);
+      localStorage.setItem(key, JSON.stringify(list));
+      renderRoadmap();
+    }
+
+    // =========================================================================
+    // 4. REAL GEMINI AI CV BUILDER (+ SUPABASE SAVE)
     // =========================================================================
     async function loadMySavedCV() {
       if (!currentUser) return;
       const { data } = await db.from('cvs').select('*').eq('user_id', currentUser.id).limit(1);
       if (data && data.length) renderCVOutput(data[0]);
     }
+
     function renderCVOutput(cv) {
-      document.getElementById('outCvName').textContent = cv.name || currentUser.name;
-      document.getElementById('outCvRole').textContent = cv.role || '';
-      document.getElementById('outCvContact').textContent = cv.contact_line || `${currentUser.org} • ${currentUser.email} • ${currentUser.phone}`;
-      document.getElementById('outCvSummary').textContent = cv.summary || '';
+      setText('outCvName', cv.name || currentUser.name);
+      setText('outCvRole', cv.role || '');
+      setText('outCvContact', cv.contact_line || `${currentUser.org} • ${currentUser.email} • ${currentUser.phone}`);
+      setText('outCvSummary', cv.summary || '');
 
       const eduUl = document.getElementById('outCvEducation');
       if (eduUl) eduUl.innerHTML = (cv.education || [cv.degree || currentUser.org]).map(e => `<li>• ${e}</li>`).join('');
 
-      document.getElementById('outCvBullets').innerHTML = (cv.bullets || []).map(b => `<li>${b}</li>`).join('');
-      document.getElementById('outCvSkills').innerHTML = (cv.skills || []).map(s => `<span class="text-xs bg-slate-100 text-[#0B132B] font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
+      const bulletsEl = document.getElementById('outCvBullets');
+      if (bulletsEl) bulletsEl.innerHTML = (cv.bullets || []).map(b => `<li>${b}</li>`).join('');
 
-      const certsEl = document.getElementById('outCvCerts');
-      if (certsEl) certsEl.textContent = (cv.certifications || []).length ? cv.certifications.join(' • ') : '—';
-      const langEl = document.getElementById('outCvLanguages');
-      if (langEl) langEl.textContent = 'Languages: ' + ((cv.languages || []).length ? cv.languages.join(', ') : '—');
-      const hobEl = document.getElementById('outCvHobbies');
-      if (hobEl) hobEl.textContent = 'Interests: ' + ((cv.hobbies || []).length ? cv.hobbies.join(', ') : '—');
+      const skillsEl = document.getElementById('outCvSkills');
+      if (skillsEl) skillsEl.innerHTML = (cv.skills || []).map(s => `<span class="text-xs bg-slate-100 text-[#0B132B] font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
+
+      setText('outCvCerts', (cv.certifications || []).length ? cv.certifications.join(' • ') : '—');
+      setText('outCvLanguages', 'Languages: ' + ((cv.languages || []).length ? cv.languages.join(', ') : '—'));
+      setText('outCvHobbies', 'Interests: ' + ((cv.hobbies || []).length ? cv.hobbies.join(', ') : '—'));
 
       const preview = document.getElementById('profCvPreview');
-      if (preview) preview.innerHTML = `<p class="font-semibold text-[#0B132B]">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
+      if (preview) preview.innerHTML = `<p class="font-semibold text-[#0B132B]">${cv.role || ''}</p><p class="text-xs mt-1">${cv.summary || ''}</p>`;
       const profSkills = document.getElementById('profCvSkills');
       if (profSkills) profSkills.innerHTML = (cv.skills || []).map(s => `<span class="text-[11px] bg-slate-100 text-[#0B132B] font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
-      const statSkills = document.getElementById('statSkillsCount');
-      if (statSkills) statSkills.textContent = (cv.skills || []).length;
+      setText('statSkillsCount', (cv.skills || []).length);
     }
 
     async function generateAICV() {
@@ -782,7 +832,6 @@ Hobbies/Interests: ${hobbies}`;
 
         renderCVOutput(cvView);
 
-        // Save strictly to existing Supabase columns so your DB never breaks
         const { error } = await db.from('cvs').upsert([{
           user_id: cvView.user_id,
           name: cvView.name,
@@ -802,10 +851,8 @@ Hobbies/Interests: ${hobbies}`;
       }
     }
 
-  
-
     // =========================================================================
-    // 4. REAL GEMINI AI SKILL GAP ANALYZER
+    // 5. SKILL GAP ANALYZER
     // =========================================================================
     async function runSkillAnalyzer() {
       const skills = document.getElementById('skSkills').value.trim();
@@ -826,8 +873,8 @@ Target Role: ${role}`;
         const parsed = JSON.parse(text);
 
         document.getElementById('skResult').classList.remove('hidden');
-        document.getElementById('skScoreTitle').textContent = `${currentUser.name} → ${role}`;
-        document.getElementById('skScoreNum').textContent = `${parsed.score}%`;
+        setText('skScoreTitle', `${currentUser.name} → ${role}`);
+        setText('skScoreNum', `${parsed.score}%`);
         document.getElementById('skMissingList').innerHTML = (parsed.missing_skills || []).map(m => `<li>${m}</li>`).join('');
 
         const savedList = JSON.parse(localStorage.getItem('lp_roadmap_' + currentUser.id) || '[]');
@@ -878,12 +925,11 @@ Target Role: ${role}`;
         toast('Already on your Profile Roadmap.');
       }
 
-      if (typeof renderRoadmap === 'function') renderRoadmap();
+      renderRoadmap();
     }
 
-
     // =========================================================================
-    // 5. ADAPTIVE MULTI-QUESTION AI INTERVIEW COACH
+    // 6. ADAPTIVE AI INTERVIEW COACH + HUMAN PROFESSORS / MENTORS
     // =========================================================================
     function addChatBubble(role, text) {
       const box = document.getElementById('coachChat');
@@ -899,6 +945,7 @@ Target Role: ${role}`;
     async function startInterview() {
       const track = document.getElementById('coachTrack').value.trim() || 'General Career';
       coachHistory = [];
+      window._activeSessionId = Date.now();
       document.getElementById('coachChat').innerHTML = '';
       addChatBubble('model', `Starting adaptive interview for: ${track}...`);
 
@@ -910,6 +957,7 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         coachHistory.push({ role: 'model', parts: [{ text: reply }] });
         document.getElementById('coachChat').innerHTML = '';
         addChatBubble('model', reply);
+        saveCurrentTranscript(track);
       } catch (err) {
         addChatBubble('model', err.message);
       }
@@ -933,15 +981,14 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         const reply = await callGemini(sys, coachHistory);
         coachHistory.push({ role: 'model', parts: [{ text: reply }] });
         addChatBubble('model', reply);
+        saveCurrentTranscript(track);
       } catch (err) {
         addChatBubble('model', err.message);
       } finally {
         btn.disabled = false;
       }
     }
-    // =========================================================================
-    // HUMAN PROFESSORS / MENTORS & SELECT/REJECT FEEDBACK
-    // =========================================================================
+
     function switchCoachMode(mode) {
       const isAI = mode === 'ai';
       document.getElementById('coachPanelAI').classList.toggle('hidden', !isAI);
@@ -1038,11 +1085,42 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const key = 'lp_human_mocks_' + currentUser.id;
       const list = JSON.parse(localStorage.getItem(key) || '[]');
       const box = document.getElementById('humanSessionList');
+      const profBox = document.getElementById('profHumanFeedback');
 
-      if (!list.length) {
-        box.innerHTML = `<p class="text-xs text-slate-400">No human mock interviews booked yet. Choose a mentor above to request a session.</p>`;
-        return;
-              const profBox = document.getElementById('profHumanFeedback');
+      if (box) {
+        if (!list.length) {
+          box.innerHTML = `<p class="text-xs text-slate-400">No human mock interviews booked yet. Choose a mentor above to request a session.</p>`;
+        } else {
+          box.innerHTML = list.map(s => `
+            <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-[#0B132B] text-sm">${s.mentor} <span class="font-normal text-slate-500">• ${s.org}</span></p>
+                  <p class="text-[11px] text-slate-400">${s.date} • Role: ${s.role} • ${s.email}</p>
+                </div>
+                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">
+                  ${s.verdict || s.status}
+                </span>
+              </div>
+
+              <details class="text-xs">
+                <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Log / View Select vs. Reject Feedback ▾</summary>
+                <div class="mt-3 space-y-2 pt-2 border-t border-slate-200">
+                  <select id="verdict-${s.id}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                    <option value="" ${!s.verdict ? 'selected' : ''}>Choose verdict...</option>
+                    <option value="Select" ${s.verdict === 'Select' ? 'selected' : ''}>Would Select</option>
+                    <option value="Needs Work" ${s.verdict === 'Needs Work' ? 'selected' : ''}>Borderline / Needs Work</option>
+                    <option value="Reject" ${s.verdict === 'Reject' ? 'selected' : ''}>Would Reject</option>
+                  </select>
+                  <textarea id="sel-${s.id}" rows="2" placeholder="Why a company WOULD select this candidate..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whySelect || ''}</textarea>
+                  <textarea id="rej-${s.id}" rows="2" placeholder="Why a company WOULD reject this candidate (gaps/mistakes)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whyReject || ''}</textarea>
+                  <button onclick="saveHumanFeedback(${s.id})" class="bg-[#0B132B] text-white font-semibold px-4 py-1.5 rounded-lg text-xs">Save Feedback</button>
+                </div>
+              </details>
+            </div>`).join('');
+        }
+      }
+
       if (profBox) {
         if (!list.length) {
           profBox.innerHTML = `<p class="text-xs text-slate-400">No human mock feedback logged yet.</p>`;
@@ -1061,40 +1139,10 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
             </details>`).join('');
         }
       }
-
-      }
-
-      box.innerHTML = list.map(s => `
-        <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="font-bold text-[#0B132B] text-sm">${s.mentor} <span class="font-normal text-slate-500">• ${s.org}</span></p>
-              <p class="text-[11px] text-slate-400">${s.date} • Role: ${s.role} • ${s.email}</p>
-            </div>
-            <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">
-              ${s.verdict || s.status}
-            </span>
-          </div>
-
-          <details class="text-xs">
-            <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Log / View Select vs. Reject Feedback ▾</summary>
-            <div class="mt-3 space-y-2 pt-2 border-t border-slate-200">
-              <select id="verdict-${s.id}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                <option value="" ${!s.verdict ? 'selected' : ''}>Choose verdict...</option>
-                <option value="Select" ${s.verdict === 'Select' ? 'selected' : ''}>Would Select</option>
-                <option value="Needs Work" ${s.verdict === 'Needs Work' ? 'selected' : ''}>Borderline / Needs Work</option>
-                <option value="Reject" ${s.verdict === 'Reject' ? 'selected' : ''}>Would Reject</option>
-              </select>
-              <textarea id="sel-${s.id}" rows="2" placeholder="Why a company WOULD select this candidate..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whySelect || ''}</textarea>
-              <textarea id="rej-${s.id}" rows="2" placeholder="Why a company WOULD reject this candidate (gaps/mistakes)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whyReject || ''}</textarea>
-              <button onclick="saveHumanFeedback(${s.id})" class="bg-[#0B132B] text-white font-semibold px-4 py-1.5 rounded-lg text-xs">Save Feedback</button>
-            </div>
-          </details>
-        </div>`).join('');
     }
 
     // =========================================================================
-    // 6. LIVE SUPABASE TALENT POOL (FOR PARTNERS & STUDENTS)
+    // 7. STRICTLY PARTNER HUB (TALENT POOL + SLOTS + MOCK CALENDAR)
     // =========================================================================
     async function loadTalentPool() {
       const { data: users } = await db.from('users').select('*').eq('role', 'Student');
@@ -1104,9 +1152,10 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       talentCache = (users || []).map(u => ({ ...u, cv: cvMap[u.id] || null }));
       renderTalentPool();
     }
+
     function renderPartnerHub() {
       if (!currentUser) return;
-      document.getElementById('partnerHubTitle').textContent = `${currentUser.name} • ${currentUser.org}`;
+      setText('partnerHubTitle', `${currentUser.name} • ${currentUser.org}`);
       renderPartnerSlots();
       renderPartnerCalendar();
       loadTalentPool();
@@ -1172,7 +1221,6 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       });
       localStorage.setItem(key, JSON.stringify(appts));
 
-      // Also drop the invite into the student's mock list on their For You page
       const stuKey = 'lp_human_mocks_' + stuId;
       const stuList = JSON.parse(localStorage.getItem(stuKey) || '[]');
       stuList.unshift({
@@ -1198,11 +1246,10 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const key = 'lp_partner_appts_' + currentUser.id;
       const appts = JSON.parse(localStorage.getItem(key) || '[]');
       const box = document.getElementById('partnerCalendarList');
-      const count = document.getElementById('partnerApptCount');
-      if (count) count.textContent = appts.length;
+      setText('partnerApptCount', appts.length);
       if (!box) return;
       if (!appts.length) {
-        box.innerHTML = `<p class="text-slate-400">No invites or booked mocks yet. Click <strong>Invite to Mock</strong> on any student below.</p>`;
+        box.innerHTML = `<p class="text-slate-400">No invites or booked mocks yet. Click <strong>Invite to Mock Interview</strong> on any student below.</p>`;
         return;
       }
       box.innerHTML = appts.map(a => `
@@ -1218,6 +1265,7 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
     function renderTalentPool() {
       const q = (document.getElementById('talentSearch')?.value || '').toLowerCase();
       const grid = document.getElementById('talentGrid');
+      if (!grid) return;
       const filtered = talentCache.filter(u => JSON.stringify(u).toLowerCase().includes(q));
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-500 text-center">No matching students found yet.</div>`;
@@ -1253,9 +1301,8 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         </div>`).join('');
     }
 
-   
     // =========================================================================
-    // PROFILE AVATAR, PDF DOWNLOAD & INTERVIEW TRANSCRIPTS
+    // 8. PROFILE AVATAR, PDF DOWNLOAD & INTERVIEW TRANSCRIPTS
     // =========================================================================
     const AVATAR_THEMES = [
       'from-[#F5B700] to-amber-600 text-[#0B132B]',
@@ -1278,27 +1325,30 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const el = document.getElementById('profAvatar');
       if (!el) return;
       el.className = `w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br ${AVATAR_THEMES[idx]} font-extrabold text-2xl flex items-center justify-center shadow-lg border-2 border-white/20 hover:scale-105 transition`;
-      el.textContent = currentUser.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      el.textContent = (currentUser.name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
     }
 
     function refreshProfileHub() {
       if (!currentUser) return;
-      document.getElementById('profLoginEmail').textContent = currentUser.email || '';
-      document.getElementById('profLoginPhone').textContent = currentUser.phone || '';
+      setText('profLoginEmail', currentUser.email || '');
+      setText('profLoginPhone', currentUser.phone || '');
       applyAvatarTheme();
-      if (typeof renderRoadmap === 'function') renderRoadmap();
+      renderRoadmap();
       renderTranscripts();
-            if (typeof renderHumanSessions === 'function') renderHumanSessions();
-
+      renderHumanSessions();
     }
 
     function downloadCvPdf() {
       const name = document.getElementById('outCvName')?.textContent || currentUser?.name || 'Candidate';
       const role = document.getElementById('outCvRole')?.textContent || '';
-      const org = document.getElementById('outCvOrg')?.textContent || currentUser?.org || '';
+      const contact = document.getElementById('outCvContact')?.textContent || `${currentUser?.org || ''} • ${currentUser?.email || ''} • ${currentUser?.phone || ''}`;
       const summary = document.getElementById('outCvSummary')?.textContent || '';
+      const education = document.getElementById('outCvEducation')?.innerHTML || '';
       const bullets = document.getElementById('outCvBullets')?.innerHTML || '';
       const skills = Array.from(document.querySelectorAll('#outCvSkills span')).map(s => s.textContent).join(' • ');
+      const certs = document.getElementById('outCvCerts')?.textContent || '';
+      const langs = document.getElementById('outCvLanguages')?.textContent || '';
+      const hobbies = document.getElementById('outCvHobbies')?.textContent || '';
 
       if (!summary || summary.includes('will appear here')) {
         return toast('Generate your CV first before downloading PDF.');
@@ -1318,10 +1368,13 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         </style></head><body>
           <h1>${name}</h1>
           <div class="role">${role}</div>
-          <div class="meta">${org} | ${currentUser?.email || ''} | ${currentUser?.phone || ''}</div>
-          <h2>Executive Summary</h2><p>${summary}</p>
-          <h2>Experience & Highlights</h2><ul>${bullets}</ul>
+          <div class="meta">${contact}</div>
+          <h2>Professional Summary</h2><p>${summary}</p>
+          ${education ? `<h2>Education</h2><ul>${education}</ul>` : ''}
+          <h2>Experience & Projects</h2><ul>${bullets}</ul>
           <h2>Core Skills</h2><p>${skills}</p>
+          ${certs && certs !== '—' ? `<h2>Certifications</h2><p>${certs}</p>` : ''}
+          <h2>Languages & Interests</h2><p>${langs} | ${hobbies}</p>
         </body></html>`);
       win.document.close();
       win.focus();
@@ -1351,7 +1404,8 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const key = 'lp_transcripts_' + currentUser.id;
       const list = JSON.parse(localStorage.getItem(key) || '[]');
       const box = document.getElementById('profTranscripts');
-      document.getElementById('statInterviewsCount').textContent = list.length;
+      setText('statInterviewsCount', list.length);
+      if (!box) return;
 
       if (!list.length) {
         box.innerHTML = `<p class="text-xs text-slate-400">No mock interviews saved yet. Start a session in the Coach tab to log your transcript here.</p>`;
