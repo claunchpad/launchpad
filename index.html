@@ -131,11 +131,12 @@
           <span class="font-bold text-slate-900 hidden sm:inline">LaunchPad</span>
         </div>
 
-        <nav class="flex items-center gap-1 overflow-x-auto text-sm font-medium">
+               <nav class="flex items-center gap-1 overflow-x-auto text-sm font-medium">
           <button onclick="showSection('profile')" data-nav="profile" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">For You</button>
           <button onclick="showSection('cv')" data-nav="cv" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">AI CV Builder</button>
           <button onclick="showSection('skills')" data-nav="skills" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Skill Analyzer</button>
           <button onclick="showSection('coach')" data-nav="coach" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">AI Coach</button>
+          <button onclick="showSection('mentors')" data-nav="mentors" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Human Mentors</button>
           <button onclick="showSection('talent')" data-nav="talent" class="nav-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Partner Hub</button>
         </nav>
 
@@ -377,25 +378,13 @@
         </div>
       </section>
 
-      <!-- SECTION: DUAL INTERVIEW COACH (AI + Human Professors / Mentors) -->
+            <!-- SECTION: AI COACH (PURELY AI INTERVIEW STUDIO) -->
       <section id="sec-coach" class="app-section hidden space-y-5">
-
-        <!-- MODE SWITCHER -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-1.5 inline-flex gap-1 shadow-sm">
-          <button id="coachTabAI" onclick="switchCoachMode('ai')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-white transition">
-            LaunchPad Coach (AI)
-          </button>
-          <button id="coachTabHuman" onclick="switchCoachMode('human')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#0B132B] transition">
-            Human Professors & Mentors
-          </button>
-        </div>
-
-        <!-- PANEL 1: AI INTERVIEW COACH -->
-        <div id="coachPanelAI" class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col h-[68vh] shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col h-[72vh] shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Adaptive Mock Studio</p>
-              <h2 class="text-xl font-bold text-[#0B132B]">LaunchPad Interview Coach</h2>
+              <h2 class="text-xl font-bold text-[#0B132B]">AI Interview Coach</h2>
               <p class="text-xs text-slate-500">Full memory • Role-specific follow-ups • Transcript saved automatically to For You</p>
             </div>
             <div class="flex gap-2">
@@ -405,7 +394,7 @@
           </div>
 
           <div id="coachChat" class="flex-1 overflow-y-auto py-4 space-y-3 text-sm">
-            <div class="bg-slate-100 rounded-2xl p-3.5 max-w-xl text-slate-600">Enter any target role above and click <strong>Start / Reset</strong> to begin an adaptive interview.</div>
+            <div class="bg-slate-100 rounded-2xl p-3.5 max-w-xl text-slate-600">Enter any target role above and click <strong>Start / Reset</strong> to begin an adaptive AI interview.</div>
           </div>
 
           <form onsubmit="sendCoachMessage(event)" class="pt-3 border-t border-slate-200 flex gap-2">
@@ -413,36 +402,36 @@
             <button id="coachSendBtn" type="submit" class="bg-[#0B132B] hover:bg-[#1C2541] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">Send</button>
           </form>
         </div>
+      </section>
 
-        <!-- PANEL 2: HUMAN PROFESSORS & MENTORS -->
-        <div id="coachPanelHuman" class="hidden space-y-5">
-          <div class="bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10 shadow-md">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Verified Partner Network</p>
-              <h2 class="text-xl font-bold mt-0.5">Mock Interviews with Professors & Mentors</h2>
-              <p class="text-xs text-slate-300 mt-1">Free or company-sponsored sessions with honest <strong>Select vs. Reject</strong> hiring feedback at the end.</p>
-            </div>
-            <button onclick="loadHumanMentors()" class="shrink-0 bg-[#F5B700] hover:bg-amber-400 text-[#0B132B] text-xs font-bold px-4 py-2.5 rounded-xl transition">Refresh Mentors</button>
+      <!-- SECTION: HUMAN MENTORS (DEDICATED SCHEDULING & FEEDBACK INTERFACE) -->
+      <section id="sec-mentors" class="app-section hidden space-y-6">
+        <div class="bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10 shadow-xl">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Verified Partner Network</p>
+            <h2 class="text-2xl font-bold mt-0.5">Human Mentors & Mock Scheduling</h2>
+            <p class="text-xs text-slate-300 mt-1">Pick an open time slot published by a professor or hiring partner, confirm your session, and track <strong>Select vs. Reject</strong> feedback.</p>
           </div>
-
-          <!-- Live Partner Mentors Grid -->
-          <div id="mentorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-          <!-- Booking / Feedback Log -->
-          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Session Tracker</p>
-                <h3 class="font-bold text-[#0B132B]">Your Human Mock Requests & Select / Reject Feedback</h3>
-              </div>
-            </div>
-            <div id="humanSessionList" class="space-y-3 text-sm text-slate-500">
-              No human mock interviews booked yet. Choose a mentor above to request a session.
-            </div>
-          </div>
+          <button onclick="loadHumanMentors(); renderHumanSessions();" class="shrink-0 bg-[#F5B700] hover:bg-amber-400 text-[#0B132B] text-xs font-bold px-4 py-2.5 rounded-xl transition">Refresh Mentors</button>
         </div>
 
+        <!-- LIVE PARTNER MENTORS GRID (WITH CLICKABLE SLOTS) -->
+        <div id="mentorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- BOOKING / INVITES & FEEDBACK TRACKER -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Your Built-in Schedule</p>
+              <h3 class="font-bold text-[#0B132B]">Booked Mocks, Partner Invites & Select / Reject Feedback</h3>
+            </div>
+          </div>
+          <div id="humanSessionList" class="space-y-3 text-sm text-slate-500">
+            No human mock interviews booked yet. Choose a mentor and time slot above to book.
+          </div>
+        </div>
       </section>
+
 
       <!-- SECTION: STRICTLY PARTNER HUB (Talent Pool + Availability + Calendar) -->
       <section id="sec-talent" class="app-section hidden space-y-6">
@@ -459,38 +448,65 @@
           </div>
         </div>
 
-        <!-- TWO-COLUMN: AVAILABILITY SLOTS & MOCK CALENDAR -->
-        <div class="grid lg:grid-cols-2 gap-6">
+               <!-- TWO-COLUMN: DATE/TIME PICKER & INTERACTIVE MINI CALENDAR -->
+        <div class="grid lg:grid-cols-12 gap-6">
 
-          <!-- Fixed Time Slots -->
-          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+          <!-- Left: Date & Time Picker for Partners -->
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-widest text-[#F5B700]">Your Schedule</p>
-              <h3 class="font-bold text-[#0B132B]">Fixed Mock Interview Slots</h3>
-              <p class="text-xs text-slate-500">Students can pick directly from these times when accepting an invite.</p>
+              <h3 class="font-bold text-[#0B132B]">Publish Mock Interview Slots</h3>
+              <p class="text-xs text-slate-500">Pick an exact date and time—students see the full date, day, and time.</p>
             </div>
-            <div class="flex gap-2">
-              <input id="newSlotInput" type="text" placeholder="e.g. Thu 5:00 PM IST" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
-              <button onclick="addPartnerSlot()" class="bg-[#0B132B] hover:bg-[#1C2541] text-white text-xs font-semibold px-4 py-2 rounded-xl transition">+ Add Slot</button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Date</label>
+                <input id="newSlotDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Time</label>
+                <input id="newSlotTime" type="time" value="17:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+              </div>
             </div>
-            <div id="partnerSlotsList" class="flex flex-wrap gap-2 text-xs"></div>
+            <button onclick="addPartnerSlot()" class="w-full bg-[#0B132B] hover:bg-[#1C2541] text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">+ Add Date & Time Slot</button>
+
+            <div class="pt-2 border-t border-slate-100">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Published Open Slots</p>
+              <div id="partnerSlotsList" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
           </div>
 
-          <!-- Built-in Mock Interview Calendar / Invites -->
-          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-3">
+          <!-- Right: Interactive Visual Month Calendar + Day Agenda -->
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Built-in Calendar</p>
-                <h3 class="font-bold text-[#0B132B]">Upcoming Mock Interviews & Invites</h3>
+                <h3 id="calMonthTitle" class="font-bold text-[#0B132B]">Mock Interview Calendar</h3>
               </div>
-              <span id="partnerApptCount" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B]">0</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeCalMonth(-1)" class="w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-100">‹</button>
+                <button onclick="changeCalMonth(1)" class="w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-100">›</button>
+                <span id="partnerApptCount" class="ml-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B]">0</span>
+              </div>
             </div>
-            <div id="partnerCalendarList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs text-slate-500">
-              No invites or booked mocks yet. Click <strong>Invite to Mock Interview</strong> on any student below.
+
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-slate-400">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="partnerCalGrid" class="grid grid-cols-7 gap-1 text-xs"></div>
+
+            <!-- Agenda / Appointments -->
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Upcoming Mocks & Invites</p>
+              <div id="partnerCalendarList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs text-slate-500">
+                No invites or booked mocks yet. Click <strong>Invite to Mock Interview</strong> on any student below.
+              </div>
             </div>
           </div>
 
         </div>
+
 
         <!-- LIVE SUPABASE TALENT POOL -->
         <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
@@ -1153,26 +1169,67 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       renderTalentPool();
     }
 
+        let calViewDate = new Date();
+
+    function formatSlotDisplay(dateStr, timeStr) {
+      if (!dateStr) return timeStr || 'Flexible';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const datePart = dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const dayPart = dt.toLocaleDateString('en-IN', { weekday: 'short' });
+      let timePart = timeStr || '';
+      if (timeStr && timeStr.includes(':')) {
+        const [hh, mm] = timeStr.split(':').map(Number);
+        const ampm = hh >= 12 ? 'PM' : 'AM';
+        const h12 = hh % 12 || 12;
+        timePart = `${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
+      }
+      return `${datePart} (${dayPart}) • ${timePart}`;
+    }
+
+    function changeCalMonth(delta) {
+      calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
+      renderPartnerMonthGrid();
+    }
+
     function renderPartnerHub() {
       if (!currentUser) return;
       setText('partnerHubTitle', `${currentUser.name} • ${currentUser.org}`);
+
+      // Default date picker to tomorrow and prevent picking past dates
+      const dateInput = document.getElementById('newSlotDate');
+      if (dateInput) {
+        const todayIso = new Date().toISOString().split('T')[0];
+        dateInput.min = todayIso;
+        if (!dateInput.value) {
+          const tomorrow = new Date(Date.now() + 86400000);
+          dateInput.value = tomorrow.toISOString().split('T')[0];
+        }
+      }
+
       renderPartnerSlots();
       renderPartnerCalendar();
+      renderPartnerMonthGrid();
       loadTalentPool();
     }
 
     function addPartnerSlot() {
-      const input = document.getElementById('newSlotInput');
-      const val = input.value.trim();
-      if (!val) return toast('Type a day & time first.');
+      const dateVal = document.getElementById('newSlotDate')?.value;
+      const timeVal = document.getElementById('newSlotTime')?.value;
+      if (!dateVal || !timeVal) return toast('Pick both a date and a time.');
+
+      const formatted = formatSlotDisplay(dateVal, timeVal);
       const key = 'lp_partner_slots_' + currentUser.id;
       const slots = JSON.parse(localStorage.getItem(key) || '[]');
-      if (!slots.includes(val)) {
-        slots.push(val);
+
+      if (!slots.includes(formatted)) {
+        slots.push(formatted);
         localStorage.setItem(key, JSON.stringify(slots));
-        input.value = '';
-        toast('Time slot added!');
+        toast(`Added slot: ${formatted}`);
         renderPartnerSlots();
+        renderPartnerMonthGrid();
+      } else {
+        toast('That exact date and time is already added.');
       }
     }
 
@@ -1182,6 +1239,7 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       slots.splice(idx, 1);
       localStorage.setItem(key, JSON.stringify(slots));
       renderPartnerSlots();
+      renderPartnerMonthGrid();
     }
 
     function renderPartnerSlots() {
@@ -1191,14 +1249,56 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const box = document.getElementById('partnerSlotsList');
       if (!box) return;
       if (!slots.length) {
-        box.innerHTML = `<span class="text-slate-400">No slots added yet. Add 2–3 fixed times above.</span>`;
+        box.innerHTML = `<span class="text-slate-400">No slots published yet. Pick a date and time above.</span>`;
         return;
       }
       box.innerHTML = slots.map((s, i) => `
-        <span class="inline-flex items-center gap-1.5 bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/50 font-semibold px-3 py-1 rounded-full">
+        <span class="inline-flex items-center gap-1.5 bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/50 font-semibold px-3 py-1.5 rounded-full">
           ${s}
           <button onclick="removePartnerSlot(${i})" class="text-slate-400 hover:text-rose-600 font-bold">×</button>
         </span>`).join('');
+    }
+
+    function renderPartnerMonthGrid() {
+      if (!currentUser) return;
+      const grid = document.getElementById('partnerCalGrid');
+      const title = document.getElementById('calMonthTitle');
+      if (!grid || !title) return;
+
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      title.textContent = calViewDate.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
+      const slots = JSON.parse(localStorage.getItem('lp_partner_slots_' + currentUser.id) || '[]');
+      const appts = JSON.parse(localStorage.getItem('lp_partner_appts_' + currentUser.id) || '[]');
+      const combinedText = [...slots, ...appts.map(a => a.slot || '')];
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthShort = calViewDate.toLocaleDateString('en-IN', { month: 'short' });
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-9"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const matchStr = `${d} ${monthShort}`;
+        const hasAppt = appts.some(a => (a.slot || '').includes(matchStr));
+        const hasSlot = slots.some(s => s.includes(matchStr));
+        const isToday = d === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear();
+
+        let cls = 'h-9 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition border ';
+        if (hasAppt) cls += 'bg-[#0B132B] text-[#F5B700] border-[#0B132B]';
+        else if (hasSlot) cls += 'bg-[#FFF8E1] text-[#0B132B] border-[#F5B700]';
+        else if (isToday) cls += 'bg-slate-100 text-[#0B132B] border-slate-300';
+        else cls += 'text-slate-600 border-transparent hover:bg-slate-50';
+
+        html += `<div class="${cls}" title="${hasAppt ? 'Booked / Invited mock' : hasSlot ? 'Open slot published' : ''}">
+          <span>${d}</span>
+          ${(hasAppt || hasSlot) ? `<span class="w-1 h-1 rounded-full ${hasAppt ? 'bg-[#F5B700]' : 'bg-[#0B132B]'} mt-0.5"></span>` : ''}
+        </div>`;
+      }
+      grid.innerHTML = html;
     }
 
     function inviteStudentToMock(btn) {
@@ -1208,10 +1308,11 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const key = 'lp_partner_appts_' + currentUser.id;
       const appts = JSON.parse(localStorage.getItem(key) || '[]');
       const slots = JSON.parse(localStorage.getItem('lp_partner_slots_' + currentUser.id) || '[]');
-
+      const apptId = Date.now();
       const chosenSlot = slots[0] || 'To be scheduled';
+
       appts.unshift({
-        id: Date.now(),
+        id: apptId,
         studentId: stuId,
         studentName: stuName,
         studentEmail: stuEmail,
@@ -1224,11 +1325,13 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       const stuKey = 'lp_human_mocks_' + stuId;
       const stuList = JSON.parse(localStorage.getItem(stuKey) || '[]');
       stuList.unshift({
-        id: Date.now(),
+        id: apptId,
+        partnerId: currentUser.id,
         mentor: currentUser.name,
         org: currentUser.org,
         email: currentUser.email,
-        role: `Invite (${chosenSlot})`,
+        role: currentUser.extra || 'Mock Interview',
+        slot: chosenSlot,
         date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
         status: 'Invited — Pick Slot',
         verdict: '',
@@ -1239,6 +1342,7 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
 
       toast(`Mock interview invite sent to ${stuName}!`);
       renderPartnerCalendar();
+      renderPartnerMonthGrid();
     }
 
     function renderPartnerCalendar() {
@@ -1258,48 +1362,10 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
             <p class="font-bold text-[#0B132B]">${a.studentName}</p>
             <p class="text-[11px] text-slate-500">Slot: <strong class="text-[#1C2541]">${a.slot}</strong> • ${a.studentEmail}</p>
           </div>
-          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40">${a.status}</span>
+          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${a.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40'}">${a.status}</span>
         </div>`).join('');
     }
 
-    function renderTalentPool() {
-      const q = (document.getElementById('talentSearch')?.value || '').toLowerCase();
-      const grid = document.getElementById('talentGrid');
-      if (!grid) return;
-      const filtered = talentCache.filter(u => JSON.stringify(u).toLowerCase().includes(q));
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-500 text-center">No matching students found yet.</div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map(u => `
-        <div class="bg-white border border-slate-200 rounded-3xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-[#F5B700] transition">
-          <div class="space-y-2">
-            <div class="flex justify-between items-start gap-2">
-              <div>
-                <h4 class="font-bold text-[#0B132B]">${u.name}</h4>
-                <p class="text-xs text-slate-500">${u.org}</p>
-              </div>
-              <span class="text-[10px] font-mono bg-slate-100 px-2 py-0.5 rounded">${u.id}</span>
-            </div>
-            <p class="text-xs font-semibold text-[#1C2541]">${u.cv?.role || u.extra || 'Student Candidate'}</p>
-            <p class="text-xs text-slate-600 line-clamp-3">${u.cv?.summary || 'No CV generated yet.'}</p>
-            <div class="flex flex-wrap gap-1 pt-1">
-              ${(u.cv?.skills || []).slice(0, 5).map(s => `<span class="text-[11px] bg-slate-100 text-[#0B132B] font-semibold px-2 py-0.5 rounded-full">${s}</span>`).join('')}
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 space-y-2">
-            <p class="text-[11px] text-slate-400">${u.email} • ${u.phone}</p>
-            <button
-              onclick="inviteStudentToMock(this)"
-              data-id="${encodeURIComponent(u.id)}"
-              data-name="${encodeURIComponent(u.name)}"
-              data-email="${encodeURIComponent(u.email)}"
-              class="w-full py-2 rounded-xl bg-[#0B132B] hover:bg-[#F5B700] hover:text-[#0B132B] text-white text-xs font-semibold transition">
-              Invite to Mock Interview
-            </button>
-          </div>
-        </div>`).join('');
-    }
 
     // =========================================================================
     // 8. PROFILE AVATAR, PDF DOWNLOAD & INTERVIEW TRANSCRIPTS
