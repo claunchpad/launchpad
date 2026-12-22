@@ -18,53 +18,109 @@
 
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium"></div>
+  <!-- 1. AUTH-FIRST GATE (Split-Screen Midnight Navy + Gold) -->
+  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#0B132B]">
+    <div class="w-full max-w-5xl grid md:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-white">
 
-  <!-- 1. AUTH-FIRST GATE (Visible only when logged out) -->
-  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl">L</div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight">LaunchPad</h1>
-          <p class="text-xs text-slate-500">Your Career Launchpad</p>
+      <!-- LEFT: BRAND & VALUE PANEL -->
+      <div class="md:col-span-7 bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#F5B700]/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative space-y-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#F5B700] text-[#0B132B] flex items-center justify-center font-extrabold text-xl shadow-lg">L</div>
+            <div>
+              <h1 class="text-xl font-bold tracking-tight">LaunchPad</h1>
+              <p class="text-[11px] uppercase tracking-widest text-[#F5B700] font-semibold">Your Career Launchpad</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
+              From student profile to <span class="text-[#F5B700]">hire-ready</span> in one workspace.
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed max-w-md">
+              Built for ambitious students, medical & tech graduates, and hiring partners who want real preparation—not scattered templates.
+            </p>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-[#F5B700]/20 text-[#F5B700] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div>
+              <div>
+                <p class="text-sm font-semibold text-white">Executive CV Builder</p>
+                <p class="text-xs text-slate-400">Turn rough notes and rotations into an ATS-ready CV synced to your profile.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-[#F5B700]/20 text-[#F5B700] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</div>
+              <div>
+                <p class="text-sm font-semibold text-white">Skill Gap Audit & Career Roadmap</p>
+                <p class="text-xs text-slate-400">Spot missing skills and plot targeted certifications straight onto your live route.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-[#F5B700]/20 text-[#F5B700] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</div>
+              <div>
+                <p class="text-sm font-semibold text-white">Mock Interviews & Live Talent Pool</p>
+                <p class="text-xs text-slate-400">Practice adaptive interviews and connect directly with mentors, professors & employers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pt-8 mt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Students (<span class="text-[#F5B700] font-mono">LP-STU</span>) & Partners (<span class="text-[#F5B700] font-mono">LP-PRT</span>)</span>
+          <span>No OTP required after signup</span>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 text-sm font-semibold">
-        <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm">Log In</button>
-        <button id="tabSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-slate-500 hover:text-slate-900">Sign Up</button>
+      <!-- RIGHT: LOGIN / SIGNUP CARD (Existing IDs preserved) -->
+      <div class="md:col-span-5 p-8 sm:p-10 flex flex-col justify-center bg-white">
+        <div class="mb-6">
+          <h3 class="text-xl font-bold text-[#0B132B]">Welcome to LaunchPad</h3>
+          <p class="text-xs text-slate-500 mt-1">Sign in with your email, phone, or LaunchPad ID.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 text-sm font-semibold">
+          <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-[#0B132B] shadow-sm">Log In</button>
+          <button id="tabSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-slate-500 hover:text-[#0B132B]">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Email, Phone, or LaunchPad ID</label>
+            <input id="loginIdent" type="text" required placeholder="e.g. you@email.com or LP-STU-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#F5B700]" />
+          </div>
+          <button type="submit" id="loginBtn" class="w-full bg-[#0B132B] hover:bg-[#1C2541] text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm">Log In to LaunchPad</button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3 hidden">
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-2.5 cursor-pointer hover:border-[#F5B700]">
+              <input type="radio" name="suRole" value="Student" checked class="accent-[#0B132B]" /> Student
+            </label>
+            <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-2.5 cursor-pointer hover:border-[#F5B700]">
+              <input type="radio" name="suRole" value="Partner" class="accent-[#0B132B]" /> Partner / Employer
+            </label>
+          </div>
+          <input id="suName" type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          <input id="suEmail" type="email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          <input id="suPhone" type="tel" required placeholder="Phone Number *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          <input id="suOrg" type="text" required placeholder="College / University or Company *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          <input id="suExtra" type="text" placeholder="Target Role (e.g. Resident, Software Engineer)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          <button type="submit" id="signupBtn" class="w-full bg-[#0B132B] hover:bg-[#1C2541] text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm">Create Free Account</button>
+        </form>
       </div>
 
-      <!-- LOGIN FORM -->
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Email, Phone, or LaunchPad ID</label>
-          <input id="loginIdent" type="text" required placeholder="e.g. you@email.com or LP-STU-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <button type="submit" id="loginBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">Log In to LaunchPad</button>
-      </form>
-
-      <!-- SIGNUP FORM -->
-      <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3 hidden">
-        <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-          <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-2.5 cursor-pointer">
-            <input type="radio" name="suRole" value="Student" checked class="accent-indigo-600" /> Student
-          </label>
-          <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-2.5 cursor-pointer">
-            <input type="radio" name="suRole" value="Partner" class="accent-indigo-600" /> Partner / Employer
-          </label>
-        </div>
-        <input id="suName" type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-        <input id="suEmail" type="email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-        <input id="suPhone" type="tel" required placeholder="Phone Number *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-        <input id="suOrg" type="text" required placeholder="College / University or Company *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-        <input id="suExtra" type="text" placeholder="Target Role (e.g. Resident, Software Engineer)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-        <button type="submit" id="signupBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">Create Free Account</button>
-      </form>
     </div>
   </div>
 
+  
   <!-- 2. MAIN APP (Visible only after login) -->
   <div id="mainApp" class="hidden min-h-screen flex flex-col">
     <!-- NAVBAR -->
@@ -92,177 +148,306 @@
 
     <main class="max-w-6xl mx-auto w-full p-4 sm:p-6 flex-1 space-y-6">
 
-      <!-- SECTION: PROFILE / FOR YOU -->
-            <!-- SECTION: PROFILE / FOR YOU -->
+           <!-- SECTION: PROFILE / FOR YOU (One-Stop Hub) -->
       <section id="sec-profile" class="app-section space-y-6">
 
-        <!-- COLORFUL EDITORIAL HERO -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-950 text-white p-6 sm:p-8 shadow-xl">
-          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
+        <!-- HERO: NETFLIX-STYLE AVATAR + LOGIN DETAILS + LIVE STATS -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white p-6 sm:p-8 shadow-xl border border-white/10">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#F5B700]/15 blur-3xl pointer-events-none"></div>
 
           <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="flex items-start sm:items-center gap-4">
-              <div id="profAvatar" class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-600 text-slate-950 font-extrabold text-2xl flex items-center justify-center shadow-lg">
+              <!-- Clickable Netflix-style Avatar -->
+              <button onclick="cycleAvatarTheme()" title="Click to change avatar color" id="profAvatar"
+                class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#F5B700] to-amber-600 text-[#0B132B] font-extrabold text-2xl flex items-center justify-center shadow-lg border-2 border-white/20 hover:scale-105 transition">
                 LP
-              </div>
+              </button>
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span id="profRoleBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/30">Student Account</span>
+                  <span id="profRoleBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5B700]/20 text-[#F5B700] border border-[#F5B700]/30">Student Account</span>
                   <span id="profIdBadge" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">LP-STU-0000</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" id="profName">—</h2>
-                <p class="text-sm text-slate-300 mt-0.5" id="profMeta">—</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5" id="profMeta">—</p>
+                <div class="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-slate-400">
+                  <span id="profLoginEmail">—</span>
+                  <span>•</span>
+                  <span id="profLoginPhone">—</span>
+                  <button onclick="logout()" class="text-[#F5B700] hover:underline font-semibold ml-1">Switch / Log out</button>
+                </div>
               </div>
             </div>
 
             <!-- Live Stats Strip -->
             <div class="grid grid-cols-3 gap-3 text-center">
               <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
-                <p class="text-[10px] uppercase tracking-wider text-slate-300">Progress</p>
-                <p id="statRoadmapPct" class="text-lg font-extrabold text-emerald-300">0%</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-300">Route</p>
+                <p id="statRoadmapPct" class="text-lg font-extrabold text-[#F5B700]">0%</p>
               </div>
               <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
                 <p class="text-[10px] uppercase tracking-wider text-slate-300">Skills</p>
-                <p id="statSkillsCount" class="text-lg font-extrabold text-amber-300">0</p>
+                <p id="statSkillsCount" class="text-lg font-extrabold text-white">0</p>
               </div>
               <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl px-4 py-3">
-                <p class="text-[10px] uppercase tracking-wider text-slate-300">Stops</p>
-                <p id="statCoursesDone" class="text-lg font-extrabold text-sky-300">0/0</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-300">Sessions</p>
+                <p id="statInterviewsCount" class="text-lg font-extrabold text-sky-300">0</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- SLEEK AUTOMOTIVE-STYLE CAREER ROADMAP -->
-        <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <!-- SLEEK ROUTE ROADMAP -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Live Career Route</p>
-              <h3 class="text-lg font-bold text-stone-900">Your Destination Roadmap</h3>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B]/60">Career Navigation</p>
+              <h3 class="text-lg font-bold text-[#0B132B]">Your Destination Roadmap</h3>
             </div>
-            <button onclick="showSection('skills')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-stone-900 text-white hover:bg-indigo-700 transition">+ Add Stops via Skill Analyzer</button>
+            <button onclick="showSection('skills')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#0B132B] text-white hover:bg-[#1C2541] transition">+ Add Stops via Skill Analyzer</button>
           </div>
-
-          <!-- Track Container -->
           <div id="roadmapTrack" class="relative py-6 px-2 overflow-x-auto">
-            <p class="text-sm text-stone-500 py-4 text-center">Your route is empty. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to My Roadmap</strong> on any course to plot your first destination.</p>
+            <p class="text-sm text-slate-500 py-4 text-center">No destinations plotted yet. Run the <strong>Skill Analyzer</strong> and click <strong>+ Add to My Roadmap</strong> on any course.</p>
           </div>
         </div>
 
-        <!-- BOTTOM INFO GRID -->
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+        <!-- TWO-COLUMN: EXECUTIVE CV (+ PDF) & INTERVIEW TRANSCRIPTS -->
+        <div class="grid lg:grid-cols-2 gap-6">
+
+          <!-- CV Card with Download as PDF -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <h3 class="font-bold text-stone-900">Executive CV Snapshot</h3>
-                <button onclick="showSection('cv')" class="text-xs font-semibold text-indigo-600 hover:underline">Edit CV →</button>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Executive Portfolio</p>
+                  <h3 class="font-bold text-[#0B132B]">Saved CV</h3>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="downloadCvPdf()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/60 hover:bg-[#F5B700] transition">Download PDF</button>
+                  <button onclick="showSection('cv')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-[#0B132B] hover:bg-slate-200 transition">Edit</button>
+                </div>
               </div>
-              <div id="profCvPreview" class="text-sm text-stone-500 leading-relaxed">No CV saved yet. Open the CV Builder to craft yours.</div>
+              <div id="profCvPreview" class="text-sm text-slate-500 leading-relaxed">No CV saved yet. Open the CV Builder to craft yours.</div>
             </div>
-            <div id="profCvSkills" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-stone-100"></div>
+            <div id="profCvSkills" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-100"></div>
           </div>
 
-          <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm space-y-2.5">
-            <h3 class="font-bold text-stone-900 mb-3">Next Steps</h3>
-            <button onclick="showSection('skills')" class="w-full text-left p-3.5 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-100 flex items-center justify-between text-sm font-semibold text-indigo-950 transition">
-              <span>Run Career Readiness Audit</span><span>→</span>
-            </button>
-            <button onclick="showSection('coach')" class="w-full text-left p-3.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 flex items-center justify-between text-sm font-semibold text-emerald-950 transition">
-              <span>Launch Adaptive Interview Coach</span><span>→</span>
-            </button>
-            <button onclick="showSection('talent')" class="w-full text-left p-3.5 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-100 flex items-center justify-between text-sm font-semibold text-amber-950 transition">
-              <span>Explore Live Talent Pool</span><span>→</span>
-            </button>
+          <!-- Interview Transcripts Archive -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Session History</p>
+                <h3 class="font-bold text-[#0B132B]">Interview Transcripts</h3>
+              </div>
+              <button onclick="showSection('coach')" class="text-xs font-semibold text-[#0B132B] hover:text-[#F5B700] transition">New Session →</button>
+            </div>
+            <div id="profTranscripts" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-sm text-slate-500">
+              No mock interviews saved yet. Start a session in the Coach tab to log your transcript here.
+            </div>
+             <div class="mt-4 pt-4 border-t border-slate-200">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[#F5B700] mb-2">Human Mock Feedback</p>
+              <div id="profHumanFeedback" class="space-y-2 text-xs text-slate-500">
+                No human mock feedback logged yet.
+              </div>
+            </div>
+
           </div>
+
         </div>
 
       </section>
 
-      <!-- SECTION: AI CV BUILDER -->
-      <section id="sec-cv" class="app-section hidden grid lg:grid-cols-2 gap-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+
+            <!-- SECTION: CORPORATE AI CV BUILDER -->
+      <section id="sec-cv" class="app-section hidden grid lg:grid-cols-12 gap-6">
+        <!-- LEFT: STRUCTURED INPUT FORM -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm">
           <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">LaunchPad Engine</p>
-            <h2 class="text-xl font-bold">AI ATS CV Builder</h2>
-            <p class="text-xs text-slate-500">Your name & college are auto-filled from your profile. Just type rough notes—Gemini polishes them.</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">LaunchPad Engine</p>
+            <h2 class="text-xl font-bold text-[#0B132B]">Corporate ATS CV Builder</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Rough typing is fine—auto spell-check, capitalization & corporate formatting run on submit.</p>
           </div>
 
-          <input id="cvRole" type="text" placeholder="Target Role (e.g. Junior Clinical Resident, Backend Engineer)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          <input id="cvSkills" type="text" placeholder="Skills (comma-separated, e.g. suturing, CPR, Python, SQL)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          <textarea id="cvRaw" rows="6" placeholder="Write rough notes about your experience, rotations, projects, languages spoken, etc..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="cvRole" type="text" placeholder="Target Role *" class="col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <input id="cvCity" type="text" placeholder="City, Country *" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <input id="cvLinkedIn" type="text" placeholder="LinkedIn / Portfolio URL" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          </div>
 
-          <button id="cvGenBtn" onclick="generateAICV()" class="w-full bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition">✨ Craft Executive CV & Save</button>
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Education History (Include Years)</label>
+            <input id="cvEduCollege" type="text" placeholder="College/Degree & Years (e.g. MD, RUSM, 2024–2028)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <input id="cvEduSchool" type="text" placeholder="High School / Class 12 & Years (e.g. CBSE, 2022–2024)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Experience, Rotations & Projects</label>
+            <textarea id="cvRaw" rows="4" placeholder="Paste rough notes (dates, duties, projects, achievements)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none"></textarea>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Skills, Languages & Extras</label>
+            <input id="cvSkills" type="text" placeholder="Core Skills (comma-separated)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <input id="cvCerts" type="text" placeholder="Certifications & Years (optional)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="cvLanguages" type="text" placeholder="Languages (e.g. English, Tamil)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+              <input id="cvHobbies" type="text" placeholder="Interests / Hobbies" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            </div>
+          </div>
+
+          <button id="cvGenBtn" onclick="generateAICV()" class="w-full bg-[#0B132B] hover:bg-[#1C2541] text-white font-semibold py-3 rounded-xl text-sm transition shadow-sm">
+            Craft Corporate CV & Save
+          </button>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
-          <div class="flex items-start justify-between border-b border-slate-200 pb-4 mb-4">
+        <!-- RIGHT: ATS-COMPLIANT SINGLE-COLUMN PREVIEW -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-8 shadow-sm flex flex-col">
+          <div class="flex items-start justify-between gap-3 border-b-2 border-[#0B132B] pb-4 mb-5">
             <div>
-              <h3 id="outCvName" class="text-2xl font-bold">—</h3>
-              <p id="outCvRole" class="text-sm font-semibold text-indigo-600">—</p>
+              <h3 id="outCvName" class="text-2xl font-bold text-[#0B132B]">—</h3>
+              <p id="outCvRole" class="text-sm font-semibold text-[#1C2541] mt-0.5">—</p>
+              <p id="outCvContact" class="text-xs text-slate-500 mt-1">—</p>
             </div>
-            <p id="outCvOrg" class="text-xs text-slate-500 text-right">—</p>
+            <button onclick="downloadCvPdf()" class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700] hover:bg-[#F5B700] transition">Download PDF</button>
           </div>
-          <p id="outCvSummary" class="text-sm text-slate-700 mb-4 leading-relaxed">Your AI-crafted summary will appear here.</p>
-          <ul id="outCvBullets" class="list-disc pl-5 space-y-2 text-sm text-slate-700 mb-4"></ul>
-          <div id="outCvSkills" class="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-slate-100"></div>
+
+          <div class="space-y-4 text-sm text-slate-800 leading-relaxed flex-1">
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Professional Summary</h4>
+              <p id="outCvSummary" class="text-slate-700">Your polished, spell-checked corporate summary will appear here.</p>
+            </div>
+
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Education</h4>
+              <ul id="outCvEducation" class="space-y-1 text-slate-700"></ul>
+            </div>
+
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Experience & Projects</h4>
+              <ul id="outCvBullets" class="list-disc pl-5 space-y-1.5 text-slate-700"></ul>
+            </div>
+
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Core Skills</h4>
+              <div id="outCvSkills" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Certifications</h4>
+                <p id="outCvCerts" class="text-xs text-slate-700">—</p>
+              </div>
+              <div>
+                <h4 class="text-[11px] font-bold uppercase tracking-widest text-[#0B132B] border-b border-slate-200 pb-1 mb-1.5">Languages & Interests</h4>
+                <p id="outCvLanguages" class="text-xs text-slate-700">Languages: —</p>
+                <p id="outCvHobbies" class="text-xs text-slate-500 mt-0.5">Interests: —</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- SECTION: AI SKILL GAP ANALYZER -->
+
+            <!-- SECTION: SKILL GAP ANALYZER (Navy + Gold Theme) -->
       <section id="sec-skills" class="app-section hidden space-y-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
           <div>
-            <p class="text-xs font-bold uppercase text-indigo-600">Career Readiness Engine</p>
-            <h2 class="text-xl font-bold">Skill Gap Analyzer</h2>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Career Readiness Engine</p>
+            <h2 class="text-xl font-bold text-[#0B132B]">Skill Gap Analyzer</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Find missing skills for your target role and send recommended courses straight to your Profile Roadmap.</p>
           </div>
           <div class="grid md:grid-cols-3 gap-3">
-            <input id="skSkills" type="text" placeholder="Your Current Skills & Degree" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            <input id="skRole" type="text" placeholder="Target Role (e.g. Surgery Resident, Data Analyst)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            <button id="skBtn" onclick="runSkillAnalyzer()" class="bg-slate-900 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm">Run Readiness Audit</button>
+            <input id="skSkills" type="text" placeholder="Your Current Skills & Degree" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <input id="skRole" type="text" placeholder="Target Role (e.g. Surgery Resident)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <button id="skBtn" onclick="runSkillAnalyzer()" class="bg-[#0B132B] hover:bg-[#1C2541] text-white font-semibold py-2.5 rounded-xl text-sm transition">Run Readiness Audit</button>
           </div>
         </div>
 
         <div id="skResult" class="hidden space-y-4">
-          <div class="bg-slate-900 text-white rounded-2xl p-6 flex items-center justify-between">
+          <div class="bg-gradient-to-r from-[#0B132B] to-[#1C2541] text-white rounded-3xl p-6 flex items-center justify-between border border-white/10 shadow-md">
             <div>
-              <p class="text-xs uppercase font-bold text-emerald-400">AI Readiness Score</p>
-              <h3 id="skScoreTitle" class="text-2xl font-bold">—</h3>
+              <p class="text-[11px] uppercase tracking-widest font-bold text-[#F5B700]">Readiness Score</p>
+              <h3 id="skScoreTitle" class="text-2xl font-bold mt-0.5">—</h3>
             </div>
-            <div id="skScoreNum" class="text-4xl font-extrabold text-emerald-400">—</div>
+            <div id="skScoreNum" class="text-4xl font-extrabold text-[#F5B700]">—</div>
           </div>
-          <div id="skMissing" class="bg-white border border-slate-200 rounded-2xl p-5">
-            <h4 class="font-bold text-sm mb-2">Key Skill Gaps to Close</h4>
+
+          <div id="skMissing" class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+            <h4 class="font-bold text-sm text-[#0B132B] mb-2">Key Skill Gaps to Close</h4>
             <ul id="skMissingList" class="list-disc pl-5 text-sm text-slate-700 space-y-1"></ul>
           </div>
+
           <div id="skCourses" class="grid md:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
-      <!-- SECTION: ADAPTIVE AI INTERVIEW COACH -->
-      <section id="sec-coach" class="app-section hidden">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col h-[70vh]">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+      <!-- SECTION: DUAL INTERVIEW COACH (AI + Human Professors / Mentors) -->
+      <section id="sec-coach" class="app-section hidden space-y-5">
+
+        <!-- MODE SWITCHER -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-1.5 inline-flex gap-1 shadow-sm">
+          <button id="coachTabAI" onclick="switchCoachMode('ai')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-white transition">
+            LaunchPad Coach (AI)
+          </button>
+          <button id="coachTabHuman" onclick="switchCoachMode('human')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#0B132B] transition">
+            Human Professors & Mentors
+          </button>
+        </div>
+
+        <!-- PANEL 1: AI INTERVIEW COACH (Your existing logic untouched) -->
+        <div id="coachPanelAI" class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col h-[68vh] shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
             <div>
-              <h2 class="text-xl font-bold">Adaptive AI Interview Coach</h2>
-              <p class="text-xs text-slate-500">Full memory • Asks varied follow-up questions • Never stuck on Q1</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Adaptive Mock Studio</p>
+              <h2 class="text-xl font-bold text-[#0B132B]">LaunchPad Interview Coach</h2>
+              <p class="text-xs text-slate-500">Full memory • Role-specific follow-ups • Transcript saved automatically to For You</p>
             </div>
             <div class="flex gap-2">
-              <input id="coachTrack" type="text" placeholder="Role / Track (e.g. Medical, Tech)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs w-44" />
-              <button onclick="startInterview()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Start / Reset</button>
+              <input id="coachTrack" type="text" placeholder="Role / Track (e.g. Medical, Tech)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs w-48 focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+              <button onclick="startInterview()" class="bg-[#0B132B] hover:bg-[#1C2541] text-white text-xs font-semibold px-4 py-2 rounded-xl transition">Start / Reset</button>
             </div>
           </div>
 
           <div id="coachChat" class="flex-1 overflow-y-auto py-4 space-y-3 text-sm">
-            <div class="bg-slate-100 rounded-2xl p-3 max-w-xl text-slate-600">Enter any target role above and click <strong>Start / Reset</strong> to begin an adaptive interview.</div>
+            <div class="bg-slate-100 rounded-2xl p-3.5 max-w-xl text-slate-600">Enter any target role above and click <strong>Start / Reset</strong> to begin an adaptive interview.</div>
           </div>
 
           <form onsubmit="sendCoachMessage(event)" class="pt-3 border-t border-slate-200 flex gap-2">
-            <input id="coachInput" type="text" placeholder="Type your answer (or ask 'next question', 'give an example', etc.)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button id="coachSendBtn" type="submit" class="bg-slate-900 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">Send</button>
+            <input id="coachInput" type="text" placeholder="Type your answer (or ask 'next question', 'give an example', etc.)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#F5B700]" />
+            <button id="coachSendBtn" type="submit" class="bg-[#0B132B] hover:bg-[#1C2541] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">Send</button>
           </form>
         </div>
+
+        <!-- PANEL 2: HUMAN PROFESSORS & MENTORS -->
+        <div id="coachPanelHuman" class="hidden space-y-5">
+          <div class="bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10 shadow-md">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Verified Partner Network</p>
+              <h2 class="text-xl font-bold mt-0.5">Mock Interviews with Professors & Mentors</h2>
+              <p class="text-xs text-slate-300 mt-1">Free or company-sponsored sessions with honest <strong>Select vs. Reject</strong> hiring feedback at the end.</p>
+            </div>
+            <button onclick="loadHumanMentors()" class="shrink-0 bg-[#F5B700] hover:bg-amber-400 text-[#0B132B] text-xs font-bold px-4 py-2.5 rounded-xl transition">Refresh Mentors</button>
+          </div>
+
+          <!-- Live Partner Mentors Grid -->
+          <div id="mentorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- Booking / Feedback Log -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Session Tracker</p>
+                <h3 class="font-bold text-[#0B132B]">Your Human Mock Requests & Select / Reject Feedback</h3>
+              </div>
+            </div>
+            <div id="humanSessionList" class="space-y-3 text-sm text-slate-500">
+              No human mock interviews booked yet. Choose a mentor above to request a session.
+            </div>
+          </div>
+        </div>
+
       </section>
+
+      
 
       <!-- SECTION: LIVE SUPABASE TALENT POOL -->
       <section id="sec-talent" class="app-section hidden space-y-4">
@@ -425,67 +610,122 @@ renderRoadmap();
       const { data } = await db.from('cvs').select('*').eq('user_id', currentUser.id).limit(1);
       if (data && data.length) renderCVOutput(data[0]);
     }
-
     function renderCVOutput(cv) {
       document.getElementById('outCvName').textContent = cv.name || currentUser.name;
       document.getElementById('outCvRole').textContent = cv.role || '';
-      document.getElementById('outCvOrg').textContent = cv.degree || currentUser.org;
+      document.getElementById('outCvContact').textContent = cv.contact_line || `${currentUser.org} • ${currentUser.email} • ${currentUser.phone}`;
       document.getElementById('outCvSummary').textContent = cv.summary || '';
 
-      const ul = document.getElementById('outCvBullets');
-      ul.innerHTML = (cv.bullets || []).map(b => `<li>${b}</li>`).join('');
+      const eduUl = document.getElementById('outCvEducation');
+      if (eduUl) eduUl.innerHTML = (cv.education || [cv.degree || currentUser.org]).map(e => `<li>• ${e}</li>`).join('');
 
-      const sk = document.getElementById('outCvSkills');
-      sk.innerHTML = (cv.skills || []).map(s => `<span class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
+      document.getElementById('outCvBullets').innerHTML = (cv.bullets || []).map(b => `<li>${b}</li>`).join('');
+      document.getElementById('outCvSkills').innerHTML = (cv.skills || []).map(s => `<span class="text-xs bg-slate-100 text-[#0B132B] font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
 
-      document.getElementById('profCvPreview').innerHTML = `<p class="font-semibold text-slate-900">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
-    document.getElementById('profCvPreview').innerHTML = `<p class="font-semibold text-slate-900">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
+      const certsEl = document.getElementById('outCvCerts');
+      if (certsEl) certsEl.textContent = (cv.certifications || []).length ? cv.certifications.join(' • ') : '—';
+      const langEl = document.getElementById('outCvLanguages');
+      if (langEl) langEl.textContent = 'Languages: ' + ((cv.languages || []).length ? cv.languages.join(', ') : '—');
+      const hobEl = document.getElementById('outCvHobbies');
+      if (hobEl) hobEl.textContent = 'Interests: ' + ((cv.hobbies || []).length ? cv.hobbies.join(', ') : '—');
 
-   document.getElementById('profCvSkills').innerHTML = (cv.skills || []).map(s => `<span class="text-[11px] bg-stone-100 text-stone-700 font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
-document.getElementById('statSkillsCount').textContent = (cv.skills || []).length;
- }
+      const preview = document.getElementById('profCvPreview');
+      if (preview) preview.innerHTML = `<p class="font-semibold text-[#0B132B]">${cv.role}</p><p class="text-xs mt-1">${cv.summary}</p>`;
+      const profSkills = document.getElementById('profCvSkills');
+      if (profSkills) profSkills.innerHTML = (cv.skills || []).map(s => `<span class="text-[11px] bg-slate-100 text-[#0B132B] font-semibold px-2.5 py-1 rounded-full">${s}</span>`).join('');
+      const statSkills = document.getElementById('statSkillsCount');
+      if (statSkills) statSkills.textContent = (cv.skills || []).length;
+    }
 
     async function generateAICV() {
       const role = document.getElementById('cvRole').value.trim() || currentUser.extra || 'Candidate';
-      const rawSkills = document.getElementById('cvSkills').value.trim();
+      const city = document.getElementById('cvCity').value.trim();
+      const linkedin = document.getElementById('cvLinkedIn').value.trim();
+      const eduCollege = document.getElementById('cvEduCollege').value.trim() || currentUser.org;
+      const eduSchool = document.getElementById('cvEduSchool').value.trim();
       const rawExp = document.getElementById('cvRaw').value.trim();
-      if (!rawExp) return toast('Write a few rough notes about your experience first.');
+      const rawSkills = document.getElementById('cvSkills').value.trim();
+      const certs = document.getElementById('cvCerts').value.trim();
+      const langs = document.getElementById('cvLanguages').value.trim();
+      const hobbies = document.getElementById('cvHobbies').value.trim();
+
+      if (!rawExp) return toast('Add a few rough notes about your experience or projects first.');
 
       const btn = document.getElementById('cvGenBtn');
-      btn.disabled = true; btn.textContent = 'Crafting your CV...';
+      btn.disabled = true; btn.textContent = 'Proofreading & crafting CV...';
 
       try {
-        const prompt = `You are an elite ATS resume writer. Transform these rough candidate notes into a polished, high-impact CV. Use strong action verbs, clean professional English, and ATS keywords. Do NOT invent fake metrics.
-Return ONLY valid JSON: {"summary": string, "bullets": string[], "skills": string[]}
-Candidate: ${currentUser.name}
-Institution: ${currentUser.org}
-Target Role: ${role}
-Raw Skills: ${rawSkills}
-Raw Experience Notes: ${rawExp}`;
+        const prompt = `You are a senior corporate recruiter formatting an ATS-compliant single-column resume for top companies in India and the US.
+STRICT RULES:
+1. Fix ALL spelling errors, grammar mistakes, typos, shorthand (e.g. "hin tam" -> "Hindi, Tamil"), and capitalization (proper Title Case for names, degrees, schools, cities, roles).
+2. Do NOT invent fake numbers, companies, or degrees.
+3. Start every experience bullet with a strong action verb.
+4. Return ONLY valid JSON:
+{
+  "name": string,
+  "role": string,
+  "summary": string,
+  "education": string[],
+  "bullets": string[],
+  "skills": string[],
+  "certifications": string[],
+  "languages": string[],
+  "hobbies": string[]
+}
 
-        const text = await callGemini('You are an expert ATS resume writer returning strictly valid JSON.', [{ parts: [{ text: prompt }] }], true);
+Candidate Name: ${currentUser.name}
+City/Country: ${city}
+Target Role: ${role}
+College/Degree & Years: ${eduCollege}
+High School / Class 12 & Years: ${eduSchool}
+Raw Experience & Projects: ${rawExp}
+Raw Skills: ${rawSkills}
+Certifications: ${certs}
+Languages Known: ${langs}
+Hobbies/Interests: ${hobbies}`;
+
+        const text = await callGemini('You are an elite corporate ATS resume editor returning strictly valid JSON.', [{ parts: [{ text: prompt }] }], true);
         const parsed = JSON.parse(text);
 
-        const cvRow = {
+        const contactParts = [city, currentUser.email, currentUser.phone, linkedin].filter(Boolean);
+        const cvView = {
           user_id: currentUser.id,
-          name: currentUser.name,
-          role,
-          degree: currentUser.org,
-          summary: parsed.summary,
+          name: parsed.name || currentUser.name,
+          role: parsed.role || role,
+          degree: (parsed.education || []).join(' | '),
+          contact_line: contactParts.join(' • '),
+          education: parsed.education || [eduCollege],
+          summary: parsed.summary || '',
           bullets: parsed.bullets || [],
-          skills: parsed.skills || []
+          skills: parsed.skills || [],
+          certifications: parsed.certifications || [],
+          languages: parsed.languages || [],
+          hobbies: parsed.hobbies || []
         };
 
-        renderCVOutput(cvRow);
-        const { error } = await db.from('cvs').upsert([cvRow]);
-        if (error) toast('Displayed CV, but Supabase save failed: ' + error.message);
-        else toast('AI CV generated & saved to Supabase!');
+        renderCVOutput(cvView);
+
+        // Save strictly to existing Supabase columns so your DB never breaks
+        const { error } = await db.from('cvs').upsert([{
+          user_id: cvView.user_id,
+          name: cvView.name,
+          role: cvView.role,
+          degree: cvView.degree,
+          summary: cvView.summary,
+          bullets: cvView.bullets,
+          skills: cvView.skills
+        }]);
+
+        if (error) toast('CV crafted! Note: DB save failed — ' + error.message);
+        else toast('Corporate CV proofread & saved!');
       } catch (err) {
         toast(err.message);
       } finally {
-        btn.disabled = false; btn.textContent = '✨ Craft Executive CV & Save';
+        btn.disabled = false; btn.textContent = 'Craft Corporate CV & Save';
       }
     }
+
+  
 
     // =========================================================================
     // 4. REAL GEMINI AI SKILL GAP ANALYZER
@@ -496,7 +736,7 @@ Raw Experience Notes: ${rawExp}`;
       if (!skills || !role) return toast('Enter both your current skills and target role.');
 
       const btn = document.getElementById('skBtn');
-      btn.disabled = true; btn.textContent = 'Analyzing...';
+      btn.disabled = true; btn.textContent = 'Auditing...';
 
       try {
         const prompt = `Analyze this candidate for the target role. Return ONLY valid JSON:
@@ -512,41 +752,58 @@ Target Role: ${role}`;
         document.getElementById('skScoreTitle').textContent = `${currentUser.name} → ${role}`;
         document.getElementById('skScoreNum').textContent = `${parsed.score}%`;
         document.getElementById('skMissingList').innerHTML = (parsed.missing_skills || []).map(m => `<li>${m}</li>`).join('');
-        document.getElementById('skCourses').innerHTML = (parsed.courses || []).map(c => {
-  const safeTitle = c.title.replace(/'/g, "\\'");
-  const safeProv = c.provider.replace(/'/g, "\\'");
-  return `
-  <div class="bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
-    <div>
-      <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider">
-        <span class="text-[#9A7B3E]">${c.provider}</span>
-        <span class="px-2 py-0.5 rounded-full ${c.type === 'Free' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${c.type}</span>
-      </div>
-      <h5 class="font-bold text-stone-900 mt-2 text-base">${c.title}</h5>
-      <p class="text-xs text-stone-400 mt-0.5">${c.duration}</p>
-      <p class="text-xs text-stone-600 mt-2 leading-relaxed">${c.why}</p>
-    </div>
-    <button onclick="saveCourseToRoadmap('${safeTitle}', '${safeProv}')" class="w-full py-2 rounded-xl border border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white text-xs font-semibold transition">+ Add to My Roadmap</button>
-  </div>`;
-}).join('');
 
+        const savedList = JSON.parse(localStorage.getItem('lp_roadmap_' + currentUser.id) || '[]');
+        const coursesEl = document.getElementById('skCourses');
+        coursesEl.innerHTML = (parsed.courses || []).map(c => {
+          const alreadyAdded = savedList.some(item => item.title === c.title);
+          return `
+            <div class="bg-white border border-slate-200 rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[#F5B700] transition">
+              <div>
+                <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider">
+                  <span class="text-[#1C2541]">${c.provider}</span>
+                  <span class="px-2 py-0.5 rounded-full ${c.type === 'Free' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FFF8E1] text-[#0B132B]'}">${c.type}</span>
+                </div>
+                <h5 class="font-bold text-[#0B132B] mt-2 text-base leading-snug">${c.title}</h5>
+                <p class="text-xs text-slate-400 mt-0.5">${c.duration}</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${c.why}</p>
+              </div>
+              <button
+                onclick="handleAddCourseBtn(this)"
+                data-title="${encodeURIComponent(c.title)}"
+                data-provider="${encodeURIComponent(c.provider)}"
+                class="w-full py-2.5 rounded-xl text-xs font-semibold transition ${alreadyAdded ? 'bg-emerald-600 text-white' : 'bg-[#0B132B] text-white hover:bg-[#F5B700] hover:text-[#0B132B]'}">
+                ${alreadyAdded ? '✓ Added to Profile' : '+ Add to Profile'}
+              </button>
+            </div>`;
+        }).join('');
       } catch (err) {
         toast(err.message);
       } finally {
         btn.disabled = false; btn.textContent = 'Run Readiness Audit';
       }
     }
-function saveCourseToRoadmap(title, provider) {
-  const key = 'lp_roadmap_' + currentUser.id;
-  const list = JSON.parse(localStorage.getItem(key) || '[]');
-  if (!list.some(item => item.title === title)) {
-    list.push({ title, provider, done: false });
-    localStorage.setItem(key, JSON.stringify(list));
-    toast('Added to your Roadmap!');
-  } else {
-    toast('Already in your Roadmap.');
-  }
-}
+
+    function handleAddCourseBtn(btn) {
+      if (!currentUser) return toast('Log in first to save courses.');
+      const title = decodeURIComponent(btn.dataset.title || '');
+      const provider = decodeURIComponent(btn.dataset.provider || '');
+      const key = 'lp_roadmap_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+
+      if (!list.some(item => item.title === title)) {
+        list.push({ title, provider, done: false });
+        localStorage.setItem(key, JSON.stringify(list));
+        btn.textContent = '✓ Added to Profile';
+        btn.className = 'w-full py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-600 text-white';
+        toast('Added to your Profile Roadmap!');
+      } else {
+        toast('Already on your Profile Roadmap.');
+      }
+
+      if (typeof renderRoadmap === 'function') renderRoadmap();
+    }
+
 
     // =========================================================================
     // 5. ADAPTIVE MULTI-QUESTION AI INTERVIEW COACH
@@ -605,6 +862,159 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         btn.disabled = false;
       }
     }
+    // =========================================================================
+    // HUMAN PROFESSORS / MENTORS & SELECT/REJECT FEEDBACK
+    // =========================================================================
+    function switchCoachMode(mode) {
+      const isAI = mode === 'ai';
+      document.getElementById('coachPanelAI').classList.toggle('hidden', !isAI);
+      document.getElementById('coachPanelHuman').classList.toggle('hidden', isAI);
+      document.getElementById('coachTabAI').className = isAI
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#0B132B] transition';
+      document.getElementById('coachTabHuman').className = !isAI
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0B132B] text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#0B132B] transition';
+      if (!isAI) {
+        loadHumanMentors();
+        renderHumanSessions();
+      }
+    }
+
+    async function loadHumanMentors() {
+      const grid = document.getElementById('mentorGrid');
+      const { data: partners } = await db.from('users').select('*').eq('role', 'Partner');
+      const list = partners || [];
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-3xl p-6 text-sm text-slate-500 text-center">No professors or hiring partners have signed up yet. Share the link with a Partner account (role: <strong>Partner</strong>) and they will appear here automatically.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => `
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[#F5B700] transition">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-[#0B132B]">${m.name}</h4>
+                <p class="text-xs text-slate-500">${m.org}</p>
+              </div>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40">Free / Sponsored</span>
+            </div>
+            <p class="text-xs text-[#1C2541] font-semibold mt-2">${m.extra || 'Mock Interview Panelist'}</p>
+            <p class="text-[11px] text-slate-400 mt-1">${m.email}</p>
+          </div>
+          <button
+            onclick="requestHumanMock(this)"
+            data-name="${encodeURIComponent(m.name)}"
+            data-org="${encodeURIComponent(m.org)}"
+            data-email="${encodeURIComponent(m.email)}"
+            class="w-full py-2.5 rounded-xl bg-[#0B132B] hover:bg-[#F5B700] hover:text-[#0B132B] text-white text-xs font-semibold transition">
+            Request Mock Interview
+          </button>
+        </div>`).join('');
+    }
+
+    function requestHumanMock(btn) {
+      if (!currentUser) return toast('Log in first to request a session.');
+      const mentor = decodeURIComponent(btn.dataset.name || '');
+      const org = decodeURIComponent(btn.dataset.org || '');
+      const email = decodeURIComponent(btn.dataset.email || '');
+      const role = currentUser.extra || 'Target Role';
+      const key = 'lp_human_mocks_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+
+      list.unshift({
+        id: Date.now(),
+        mentor,
+        org,
+        email,
+        role,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        status: 'Requested',
+        verdict: '',
+        whySelect: '',
+        whyReject: ''
+      });
+      localStorage.setItem(key, JSON.stringify(list));
+      toast(`Mock interview requested with ${mentor}!`);
+      renderHumanSessions();
+    }
+
+    function saveHumanFeedback(id) {
+      const key = 'lp_human_mocks_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      item.verdict = document.getElementById('verdict-' + id).value;
+      item.whySelect = document.getElementById('sel-' + id).value.trim();
+      item.whyReject = document.getElementById('rej-' + id).value.trim();
+      item.status = 'Feedback Logged';
+      localStorage.setItem(key, JSON.stringify(list));
+      toast('Select / Reject feedback saved!');
+      renderHumanSessions();
+    }
+
+    function renderHumanSessions() {
+      if (!currentUser) return;
+      const key = 'lp_human_mocks_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      const box = document.getElementById('humanSessionList');
+
+      if (!list.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400">No human mock interviews booked yet. Choose a mentor above to request a session.</p>`;
+        return;
+              const profBox = document.getElementById('profHumanFeedback');
+      if (profBox) {
+        if (!list.length) {
+          profBox.innerHTML = `<p class="text-xs text-slate-400">No human mock feedback logged yet.</p>`;
+        } else {
+          profBox.innerHTML = list.map(s => `
+            <details class="border border-slate-200 rounded-xl p-2.5 bg-slate-50/70">
+              <summary class="cursor-pointer flex items-center justify-between text-xs font-bold text-[#0B132B]">
+                <span>${s.mentor} <span class="font-normal text-slate-400">• ${s.date}</span></span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">${s.verdict || s.status}</span>
+              </summary>
+              <div class="mt-2 pt-2 border-t border-slate-200 space-y-1 text-[11px] text-slate-700">
+                ${s.whySelect ? `<p><strong class="text-emerald-700">Why Select:</strong> ${s.whySelect}</p>` : ''}
+                ${s.whyReject ? `<p><strong class="text-rose-700">Why Reject:</strong> ${s.whyReject}</p>` : ''}
+                ${!s.whySelect && !s.whyReject ? `<p class="text-slate-400">Feedback pending — open Coach → Human Professors & Mentors to fill it in.</p>` : ''}
+              </div>
+            </details>`).join('');
+        }
+      }
+
+      }
+
+      box.innerHTML = list.map(s => `
+        <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-[#0B132B] text-sm">${s.mentor} <span class="font-normal text-slate-500">• ${s.org}</span></p>
+              <p class="text-[11px] text-slate-400">${s.date} • Role: ${s.role} • ${s.email}</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">
+              ${s.verdict || s.status}
+            </span>
+          </div>
+
+          <details class="text-xs">
+            <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Log / View Select vs. Reject Feedback ▾</summary>
+            <div class="mt-3 space-y-2 pt-2 border-t border-slate-200">
+              <select id="verdict-${s.id}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="" ${!s.verdict ? 'selected' : ''}>Choose verdict...</option>
+                <option value="Select" ${s.verdict === 'Select' ? 'selected' : ''}>Would Select</option>
+                <option value="Needs Work" ${s.verdict === 'Needs Work' ? 'selected' : ''}>Borderline / Needs Work</option>
+                <option value="Reject" ${s.verdict === 'Reject' ? 'selected' : ''}>Would Reject</option>
+              </select>
+              <textarea id="sel-${s.id}" rows="2" placeholder="Why a company WOULD select this candidate..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whySelect || ''}</textarea>
+              <textarea id="rej-${s.id}" rows="2" placeholder="Why a company WOULD reject this candidate (gaps/mistakes)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whyReject || ''}</textarea>
+              <button onclick="saveHumanFeedback(${s.id})" class="bg-[#0B132B] text-white font-semibold px-4 py-1.5 rounded-lg text-xs">Save Feedback</button>
+            </div>
+          </details>
+        </div>`).join('');
+    }
 
     // =========================================================================
     // 6. LIVE SUPABASE TALENT POOL (FOR PARTNERS & STUDENTS)
@@ -644,6 +1054,126 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
           </div>
           <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100">${u.email} • ${u.phone}</p>
         </div>`).join('');
+    }
+    
+    // =========================================================================
+    // PROFILE AVATAR, PDF DOWNLOAD & INTERVIEW TRANSCRIPTS
+    // =========================================================================
+    const AVATAR_THEMES = [
+      'from-[#F5B700] to-amber-600 text-[#0B132B]',
+      'from-blue-400 to-indigo-700 text-white',
+      'from-emerald-400 to-teal-700 text-white',
+      'from-slate-200 to-slate-400 text-[#0B132B]'
+    ];
+
+    function cycleAvatarTheme() {
+      if (!currentUser) return;
+      const key = 'lp_avatar_theme_' + currentUser.id;
+      const next = (parseInt(localStorage.getItem(key) || '0', 10) + 1) % AVATAR_THEMES.length;
+      localStorage.setItem(key, next);
+      applyAvatarTheme();
+    }
+
+    function applyAvatarTheme() {
+      if (!currentUser) return;
+      const idx = parseInt(localStorage.getItem('lp_avatar_theme_' + currentUser.id) || '0', 10);
+      const el = document.getElementById('profAvatar');
+      if (!el) return;
+      el.className = `w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br ${AVATAR_THEMES[idx]} font-extrabold text-2xl flex items-center justify-center shadow-lg border-2 border-white/20 hover:scale-105 transition`;
+      el.textContent = currentUser.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function refreshProfileHub() {
+      if (!currentUser) return;
+      document.getElementById('profLoginEmail').textContent = currentUser.email || '';
+      document.getElementById('profLoginPhone').textContent = currentUser.phone || '';
+      applyAvatarTheme();
+      if (typeof renderRoadmap === 'function') renderRoadmap();
+      renderTranscripts();
+            if (typeof renderHumanSessions === 'function') renderHumanSessions();
+
+    }
+
+    function downloadCvPdf() {
+      const name = document.getElementById('outCvName')?.textContent || currentUser?.name || 'Candidate';
+      const role = document.getElementById('outCvRole')?.textContent || '';
+      const org = document.getElementById('outCvOrg')?.textContent || currentUser?.org || '';
+      const summary = document.getElementById('outCvSummary')?.textContent || '';
+      const bullets = document.getElementById('outCvBullets')?.innerHTML || '';
+      const skills = Array.from(document.querySelectorAll('#outCvSkills span')).map(s => s.textContent).join(' • ');
+
+      if (!summary || summary.includes('will appear here')) {
+        return toast('Generate your CV first before downloading PDF.');
+      }
+
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><title>${name} — CV</title>
+        <style>
+          body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; color: #0B132B; line-height: 1.55; padding: 0 24px; }
+          h1 { margin: 0; font-size: 28px; }
+          .role { color: #1C2541; font-weight: bold; font-size: 14px; margin: 4px 0 2px; }
+          .meta { color: #64748B; font-size: 12px; margin-bottom: 18px; border-bottom: 2px solid #F5B700; padding-bottom: 10px; }
+          h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #0B132B; margin: 20px 0 8px; }
+          ul { padding-left: 18px; } li { margin-bottom: 6px; font-size: 14px; }
+          p { font-size: 14px; }
+        </style></head><body>
+          <h1>${name}</h1>
+          <div class="role">${role}</div>
+          <div class="meta">${org} | ${currentUser?.email || ''} | ${currentUser?.phone || ''}</div>
+          <h2>Executive Summary</h2><p>${summary}</p>
+          <h2>Experience & Highlights</h2><ul>${bullets}</ul>
+          <h2>Core Skills</h2><p>${skills}</p>
+        </body></html>`);
+      win.document.close();
+      win.focus();
+      win.print();
+    }
+
+    function saveCurrentTranscript(track) {
+      if (!currentUser || !coachHistory.length) return;
+      const key = 'lp_transcripts_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      const now = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const existing = list.find(s => s.id === window._activeSessionId);
+      const entry = {
+        id: window._activeSessionId || (window._activeSessionId = Date.now()),
+        track,
+        date: now,
+        messages: coachHistory.map(m => ({ role: m.role, text: m.parts?.[0]?.text || '' }))
+      };
+      if (existing) Object.assign(existing, entry);
+      else list.unshift(entry);
+      localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
+      renderTranscripts();
+    }
+
+    function renderTranscripts() {
+      if (!currentUser) return;
+      const key = 'lp_transcripts_' + currentUser.id;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      const box = document.getElementById('profTranscripts');
+      document.getElementById('statInterviewsCount').textContent = list.length;
+
+      if (!list.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400">No mock interviews saved yet. Start a session in the Coach tab to log your transcript here.</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map(s => `
+        <details class="border border-slate-200 rounded-2xl p-3 bg-slate-50/60 group">
+          <summary class="cursor-pointer flex items-center justify-between text-xs font-bold text-[#0B132B]">
+            <span>${s.track} <span class="font-normal text-slate-400">• ${s.date}</span></span>
+            <span class="text-[#F5B700]">${s.messages.length} msgs ▾</span>
+          </summary>
+          <div class="mt-3 space-y-2 pt-2 border-t border-slate-200 max-h-48 overflow-y-auto">
+            ${s.messages.map(m => `
+              <div class="text-xs p-2 rounded-xl ${m.role === 'user' ? 'bg-[#0B132B] text-white ml-4' : 'bg-white border border-slate-200 text-slate-700 mr-4'}">
+                <strong class="block text-[10px] uppercase opacity-70 mb-0.5">${m.role === 'user' ? 'You' : 'Coach'}</strong>
+                ${m.text}
+              </div>`).join('')}
+          </div>
+        </details>`).join('');
     }
 
     // Auto-restore session on refresh
