@@ -449,20 +449,69 @@
 
       
 
-      <!-- SECTION: LIVE SUPABASE TALENT POOL -->
-      <section id="sec-talent" class="app-section hidden space-y-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+           <!-- SECTION: STRICTLY PARTNER HUB (Talent Pool + Availability + Calendar) -->
+      <section id="sec-talent" class="app-section hidden space-y-6">
+
+        <!-- PARTNER HEADER -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B132B] via-[#1C2541] to-[#0F1E3A] text-white p-6 sm:p-8 shadow-xl border border-white/10">
+          <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-[#F5B700]">Verified Partner Portal</p>
+              <h2 class="text-2xl font-bold mt-0.5" id="partnerHubTitle">Hiring & Mentorship Hub</h2>
+              <p class="text-xs text-slate-300 mt-1">Search candidates, publish your fixed interview slots, invite students, and track your mock calendar.</p>
+            </div>
+            <button onclick="logout()" class="shrink-0 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-xl border border-white/15 transition">Log out</button>
+          </div>
+        </div>
+
+        <!-- TWO-COLUMN: AVAILABILITY SLOTS & MOCK CALENDAR -->
+        <div class="grid lg:grid-cols-2 gap-6">
+
+          <!-- Fixed Time Slots -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[#F5B700]">Your Schedule</p>
+              <h3 class="font-bold text-[#0B132B]">Fixed Mock Interview Slots</h3>
+              <p class="text-xs text-slate-500">Students can pick directly from these times when accepting an invite.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="newSlotInput" type="text" placeholder="e.g. Thu 5:00 PM IST" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+              <button onclick="addPartnerSlot()" class="bg-[#0B132B] hover:bg-[#1C2541] text-white text-xs font-semibold px-4 py-2 rounded-xl transition">+ Add Slot</button>
+            </div>
+            <div id="partnerSlotsList" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+
+          <!-- Built-in Mock Interview Calendar / Invites -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Built-in Calendar</p>
+                <h3 class="font-bold text-[#0B132B]">Upcoming Mock Interviews & Invites</h3>
+              </div>
+              <span id="partnerApptCount" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B]">0</span>
+            </div>
+            <div id="partnerCalendarList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs text-slate-500">
+              No invites or booked mocks yet. Click <strong>Invite to Mock</strong> on any student below.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LIVE SUPABASE TALENT POOL -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
           <div>
-            <h2 class="text-xl font-bold">Live Student Talent Pool</h2>
-            <p class="text-xs text-slate-500">Real students & CVs pulled straight from your Supabase database.</p>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#F5B700]">Live Directory</p>
+            <h3 class="text-lg font-bold text-[#0B132B]">Student Talent Pool</h3>
           </div>
           <div class="flex gap-2">
-            <input id="talentSearch" oninput="renderTalentPool()" type="text" placeholder="Search name, college, role, or skill..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-64" />
-            <button onclick="loadTalentPool()" class="bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-xl">Refresh</button>
+            <input id="talentSearch" oninput="renderTalentPool()" type="text" placeholder="Search name, college, role, or skill..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-64 focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <button onclick="loadTalentPool()" class="bg-[#0B132B] text-white text-xs font-semibold px-4 py-2 rounded-xl">Refresh</button>
           </div>
         </div>
         <div id="talentGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
       </section>
+
 
     </main>
   </div>
@@ -583,6 +632,22 @@ renderRoadmap();
 
       loadMySavedCV();
       loadTalentPool();
+      refreshProfileHub();
+            // Role-based portal separation: Partners ONLY see Talent Pool + Calendar
+      const isPartner = user.role === 'Partner';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const nav = btn.dataset.nav;
+        if (isPartner) {
+          btn.classList.toggle('hidden', nav !== 'talent');
+          if (nav === 'talent') btn.textContent = 'Partner Hub';
+        } else {
+          btn.classList.toggle('hidden', nav === 'talent');
+        }
+      });
+
+      showSection(isPartner ? 'talent' : 'profile');
+      if (isPartner && typeof renderPartnerHub === 'function') renderPartnerHub();
+
     }
 
     function logout() {
@@ -1027,35 +1092,156 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       talentCache = (users || []).map(u => ({ ...u, cv: cvMap[u.id] || null }));
       renderTalentPool();
     }
+    function renderPartnerHub() {
+      if (!currentUser) return;
+      document.getElementById('partnerHubTitle').textContent = `${currentUser.name} • ${currentUser.org}`;
+      renderPartnerSlots();
+      renderPartnerCalendar();
+      loadTalentPool();
+    }
+
+    function addPartnerSlot() {
+      const input = document.getElementById('newSlotInput');
+      const val = input.value.trim();
+      if (!val) return toast('Type a day & time first.');
+      const key = 'lp_partner_slots_' + currentUser.id;
+      const slots = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!slots.includes(val)) {
+        slots.push(val);
+        localStorage.setItem(key, JSON.stringify(slots));
+        input.value = '';
+        toast('Time slot added!');
+        renderPartnerSlots();
+      }
+    }
+
+    function removePartnerSlot(idx) {
+      const key = 'lp_partner_slots_' + currentUser.id;
+      const slots = JSON.parse(localStorage.getItem(key) || '[]');
+      slots.splice(idx, 1);
+      localStorage.setItem(key, JSON.stringify(slots));
+      renderPartnerSlots();
+    }
+
+    function renderPartnerSlots() {
+      if (!currentUser) return;
+      const key = 'lp_partner_slots_' + currentUser.id;
+      const slots = JSON.parse(localStorage.getItem(key) || '[]');
+      const box = document.getElementById('partnerSlotsList');
+      if (!box) return;
+      if (!slots.length) {
+        box.innerHTML = `<span class="text-slate-400">No slots added yet. Add 2–3 fixed times above.</span>`;
+        return;
+      }
+      box.innerHTML = slots.map((s, i) => `
+        <span class="inline-flex items-center gap-1.5 bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/50 font-semibold px-3 py-1 rounded-full">
+          ${s}
+          <button onclick="removePartnerSlot(${i})" class="text-slate-400 hover:text-rose-600 font-bold">×</button>
+        </span>`).join('');
+    }
+
+    function inviteStudentToMock(btn) {
+      const stuId = decodeURIComponent(btn.dataset.id || '');
+      const stuName = decodeURIComponent(btn.dataset.name || '');
+      const stuEmail = decodeURIComponent(btn.dataset.email || '');
+      const key = 'lp_partner_appts_' + currentUser.id;
+      const appts = JSON.parse(localStorage.getItem(key) || '[]');
+      const slots = JSON.parse(localStorage.getItem('lp_partner_slots_' + currentUser.id) || '[]');
+
+      const chosenSlot = slots[0] || 'To be scheduled';
+      appts.unshift({
+        id: Date.now(),
+        studentId: stuId,
+        studentName: stuName,
+        studentEmail: stuEmail,
+        slot: chosenSlot,
+        status: 'Invited',
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+      });
+      localStorage.setItem(key, JSON.stringify(appts));
+
+      // Also drop the invite into the student's mock list on their For You page
+      const stuKey = 'lp_human_mocks_' + stuId;
+      const stuList = JSON.parse(localStorage.getItem(stuKey) || '[]');
+      stuList.unshift({
+        id: Date.now(),
+        mentor: currentUser.name,
+        org: currentUser.org,
+        email: currentUser.email,
+        role: `Invite (${chosenSlot})`,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        status: 'Invited — Pick Slot',
+        verdict: '',
+        whySelect: '',
+        whyReject: ''
+      });
+      localStorage.setItem(stuKey, JSON.stringify(stuList));
+
+      toast(`Mock interview invite sent to ${stuName}!`);
+      renderPartnerCalendar();
+    }
+
+    function renderPartnerCalendar() {
+      if (!currentUser) return;
+      const key = 'lp_partner_appts_' + currentUser.id;
+      const appts = JSON.parse(localStorage.getItem(key) || '[]');
+      const box = document.getElementById('partnerCalendarList');
+      const count = document.getElementById('partnerApptCount');
+      if (count) count.textContent = appts.length;
+      if (!box) return;
+      if (!appts.length) {
+        box.innerHTML = `<p class="text-slate-400">No invites or booked mocks yet. Click <strong>Invite to Mock</strong> on any student below.</p>`;
+        return;
+      }
+      box.innerHTML = appts.map(a => `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-[#0B132B]">${a.studentName}</p>
+            <p class="text-[11px] text-slate-500">Slot: <strong class="text-[#1C2541]">${a.slot}</strong> • ${a.studentEmail}</p>
+          </div>
+          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40">${a.status}</span>
+        </div>`).join('');
+    }
 
     function renderTalentPool() {
       const q = (document.getElementById('talentSearch')?.value || '').toLowerCase();
       const grid = document.getElementById('talentGrid');
-      const filtered = talentCache.filter(u =>
-        JSON.stringify(u).toLowerCase().includes(q)
-      );
+      const filtered = talentCache.filter(u => JSON.stringify(u).toLowerCase().includes(q));
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-500 text-center">No matching students found yet.</div>`;
         return;
       }
       grid.innerHTML = filtered.map(u => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-          <div class="flex justify-between items-start">
-            <div>
-              <h4 class="font-bold text-slate-900">${u.name}</h4>
-              <p class="text-xs text-slate-500">${u.org}</p>
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-[#F5B700] transition">
+          <div class="space-y-2">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <h4 class="font-bold text-[#0B132B]">${u.name}</h4>
+                <p class="text-xs text-slate-500">${u.org}</p>
+              </div>
+              <span class="text-[10px] font-mono bg-slate-100 px-2 py-0.5 rounded">${u.id}</span>
             </div>
-            <span class="text-[10px] font-mono bg-slate-100 px-2 py-0.5 rounded">${u.id}</span>
+            <p class="text-xs font-semibold text-[#1C2541]">${u.cv?.role || u.extra || 'Student Candidate'}</p>
+            <p class="text-xs text-slate-600 line-clamp-3">${u.cv?.summary || 'No CV generated yet.'}</p>
+            <div class="flex flex-wrap gap-1 pt-1">
+              ${(u.cv?.skills || []).slice(0, 5).map(s => `<span class="text-[11px] bg-slate-100 text-[#0B132B] font-semibold px-2 py-0.5 rounded-full">${s}</span>`).join('')}
+            </div>
           </div>
-          <p class="text-xs font-semibold text-indigo-600">${u.cv?.role || u.extra || 'Student Candidate'}</p>
-          <p class="text-xs text-slate-600 line-clamp-3">${u.cv?.summary || 'No AI CV generated yet.'}</p>
-          <div class="flex flex-wrap gap-1 pt-1">
-            ${(u.cv?.skills || []).slice(0, 5).map(s => `<span class="text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">${s}</span>`).join('')}
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <p class="text-[11px] text-slate-400">${u.email} • ${u.phone}</p>
+            <button
+              onclick="inviteStudentToMock(this)"
+              data-id="${encodeURIComponent(u.id)}"
+              data-name="${encodeURIComponent(u.name)}"
+              data-email="${encodeURIComponent(u.email)}"
+              class="w-full py-2 rounded-xl bg-[#0B132B] hover:bg-[#F5B700] hover:text-[#0B132B] text-white text-xs font-semibold transition">
+              Invite to Mock Interview
+            </button>
           </div>
-          <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100">${u.email} • ${u.phone}</p>
         </div>`).join('');
     }
-    
+
+   
     // =========================================================================
     // PROFILE AVATAR, PDF DOWNLOAD & INTERVIEW TRANSCRIPTS
     // =========================================================================
