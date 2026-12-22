@@ -657,21 +657,7 @@ renderRoadmap();
       loadMySavedCV();
       loadTalentPool();
       refreshProfileHub();
-            // Role-based portal separation: Partners ONLY see Talent Pool + Calendar
-      const isPartner = user.role === 'Partner';
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const nav = btn.dataset.nav;
-        if (isPartner) {
-          btn.classList.toggle('hidden', nav !== 'talent');
-          if (nav === 'talent') btn.textContent = 'Partner Hub';
-        } else {
-          btn.classList.toggle('hidden', nav === 'talent');
-        }
-      });
-
-      showSection(isPartner ? 'talent' : 'profile');
-      if (isPartner && typeof renderPartnerHub === 'function') renderPartnerHub();
-
+          
     }
 
     function logout() {
