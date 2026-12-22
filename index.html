@@ -1097,47 +1097,54 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       renderHumanSessions();
     }
 
-    function renderHumanSessions() {
+       function renderHumanSessions() {
       if (!currentUser) return;
       const key = 'lp_human_mocks_' + currentUser.id;
       const list = JSON.parse(localStorage.getItem(key) || '[]');
       const box = document.getElementById('humanSessionList');
       const profBox = document.getElementById('profHumanFeedback');
 
+      // 1. STUDENT HUMAN MENTORS TAB (Slot picker only — NO feedback form)
       if (box) {
         if (!list.length) {
-          box.innerHTML = `<p class="text-xs text-slate-400">No human mock interviews booked yet. Choose a mentor above to request a session.</p>`;
+          box.innerHTML = `<p class="text-xs text-slate-400">No human mock interviews booked yet. Choose a mentor and time slot above to book.</p>`;
         } else {
-          box.innerHTML = list.map(s => `
-            <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
+          box.innerHTML = list.map(s => {
+            const pSlots = s.partnerId ? JSON.parse(localStorage.getItem('lp_partner_slots_' + s.partnerId) || '[]') : [];
+            const needsSlot = (s.status || '').includes('Invited') && pSlots.length > 0;
+            const slotPicker = needsSlot
+              ? `<div class="pt-2 flex flex-wrap items-center gap-1.5">
+                   <span class="text-[11px] font-bold text-[#0B132B]">Pick a slot:</span>
+                   ${pSlots.map(slot => `<button onclick="confirmInviteSlot(${s.id}, '${s.partnerId}', '${slot.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700] hover:bg-[#0B132B] hover:text-white transition">${slot}</button>`).join('')}
+                 </div>`
+              : '';
+
+            const feedbackPreview = (s.whySelect || s.whyReject)
+              ? `<div class="mt-2 pt-2 border-t border-slate-200 text-xs space-y-1 text-slate-700">
+                   ${s.whySelect ? `<p><strong class="text-emerald-700">Why Select:</strong> ${s.whySelect}</p>` : ''}
+                   ${s.whyReject ? `<p><strong class="text-rose-700">Why Reject:</strong> ${s.whyReject}</p>` : ''}
+                 </div>`
+              : `<p class="text-[11px] text-slate-400 italic mt-1">Feedback will appear here and on your <strong>For You</strong> page once your mentor submits it.</p>`;
+
+            return `
+            <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p class="font-bold text-[#0B132B] text-sm">${s.mentor} <span class="font-normal text-slate-500">• ${s.org}</span></p>
-                  <p class="text-[11px] text-slate-400">${s.date} • Role: ${s.role} • ${s.email}</p>
+                  <p class="text-[11px] text-slate-500">Slot: <strong class="text-[#1C2541]">${s.slot || s.role}</strong> • ${s.date} • ${s.email}</p>
                 </div>
-                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">
+                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${s.verdict === 'Select' || s.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">
                   ${s.verdict || s.status}
                 </span>
               </div>
-
-              <details class="text-xs">
-                <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Log / View Select vs. Reject Feedback ▾</summary>
-                <div class="mt-3 space-y-2 pt-2 border-t border-slate-200">
-                  <select id="verdict-${s.id}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                    <option value="" ${!s.verdict ? 'selected' : ''}>Choose verdict...</option>
-                    <option value="Select" ${s.verdict === 'Select' ? 'selected' : ''}>Would Select</option>
-                    <option value="Needs Work" ${s.verdict === 'Needs Work' ? 'selected' : ''}>Borderline / Needs Work</option>
-                    <option value="Reject" ${s.verdict === 'Reject' ? 'selected' : ''}>Would Reject</option>
-                  </select>
-                  <textarea id="sel-${s.id}" rows="2" placeholder="Why a company WOULD select this candidate..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whySelect || ''}</textarea>
-                  <textarea id="rej-${s.id}" rows="2" placeholder="Why a company WOULD reject this candidate (gaps/mistakes)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">${s.whyReject || ''}</textarea>
-                  <button onclick="saveHumanFeedback(${s.id})" class="bg-[#0B132B] text-white font-semibold px-4 py-1.5 rounded-lg text-xs">Save Feedback</button>
-                </div>
-              </details>
-            </div>`).join('');
+              ${slotPicker}
+              ${feedbackPreview}
+            </div>`;
+          }).join('');
         }
       }
 
+      // 2. STUDENT "FOR YOU" PAGE (Under Interview Transcripts — Read-only results)
       if (profBox) {
         if (!list.length) {
           profBox.innerHTML = `<p class="text-xs text-slate-400">No human mock feedback logged yet.</p>`;
@@ -1145,18 +1152,19 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
           profBox.innerHTML = list.map(s => `
             <details class="border border-slate-200 rounded-xl p-2.5 bg-slate-50/70">
               <summary class="cursor-pointer flex items-center justify-between text-xs font-bold text-[#0B132B]">
-                <span>${s.mentor} <span class="font-normal text-slate-400">• ${s.date}</span></span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] ${s.verdict === 'Select' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">${s.verdict || s.status}</span>
+                <span>${s.mentor} <span class="font-normal text-slate-400">• ${s.slot || s.date}</span></span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] ${s.verdict === 'Select' || s.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : s.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B]'}">${s.verdict || s.status}</span>
               </summary>
               <div class="mt-2 pt-2 border-t border-slate-200 space-y-1 text-[11px] text-slate-700">
                 ${s.whySelect ? `<p><strong class="text-emerald-700">Why Select:</strong> ${s.whySelect}</p>` : ''}
                 ${s.whyReject ? `<p><strong class="text-rose-700">Why Reject:</strong> ${s.whyReject}</p>` : ''}
-                ${!s.whySelect && !s.whyReject ? `<p class="text-slate-400">Feedback pending — open Coach → Human Professors & Mentors to fill it in.</p>` : ''}
+                ${!s.whySelect && !s.whyReject ? `<p class="text-slate-400">Awaiting mentor's Select / Reject feedback.</p>` : ''}
               </div>
             </details>`).join('');
         }
       }
     }
+
 
     // =========================================================================
     // 7. STRICTLY PARTNER HUB (TALENT POOL + SLOTS + MOCK CALENDAR)
@@ -1346,6 +1354,41 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       renderPartnerMonthGrid();
     }
 
+        function savePartnerFeedback(apptId, stuId) {
+      const verdict = document.getElementById('p-verdict-' + apptId)?.value || '';
+      const whySelect = document.getElementById('p-sel-' + apptId)?.value.trim() || '';
+      const whyReject = document.getElementById('p-rej-' + apptId)?.value.trim() || '';
+
+      // 1. Update Partner's calendar record
+      const pKey = 'lp_partner_appts_' + currentUser.id;
+      const pList = JSON.parse(localStorage.getItem(pKey) || '[]');
+      const pItem = pList.find(x => x.id === apptId);
+      if (pItem) {
+        pItem.verdict = verdict;
+        pItem.whySelect = whySelect;
+        pItem.whyReject = whyReject;
+        pItem.status = 'Feedback Sent';
+        localStorage.setItem(pKey, JSON.stringify(pList));
+      }
+
+      // 2. Sync straight to the Student's "For You" page & Human Mentors list
+      if (stuId) {
+        const stuKey = 'lp_human_mocks_' + stuId;
+        const stuList = JSON.parse(localStorage.getItem(stuKey) || '[]');
+        const stuItem = stuList.find(x => x.id === apptId);
+        if (stuItem) {
+          stuItem.verdict = verdict;
+          stuItem.whySelect = whySelect;
+          stuItem.whyReject = whyReject;
+          stuItem.status = 'Feedback Logged';
+          localStorage.setItem(stuKey, JSON.stringify(stuList));
+        }
+      }
+
+      toast('Feedback sent to student\'s For You page!');
+      renderPartnerCalendar();
+    }
+
     function renderPartnerCalendar() {
       if (!currentUser) return;
       const key = 'lp_partner_appts_' + currentUser.id;
@@ -1358,13 +1401,31 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
         return;
       }
       box.innerHTML = appts.map(a => `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
-          <div>
-            <p class="font-bold text-[#0B132B]">${a.studentName}</p>
-            <p class="text-[11px] text-slate-500">Slot: <strong class="text-[#1C2541]">${a.slot}</strong> • ${a.studentEmail}</p>
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-[#0B132B]">${a.studentName}</p>
+              <p class="text-[11px] text-slate-500">Slot: <strong class="text-[#1C2541]">${a.slot}</strong> • ${a.studentEmail}</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${a.verdict === 'Select' || a.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : a.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40'}">${a.verdict || a.status}</span>
           </div>
-          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${a.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40'}">${a.status}</span>
+          <details class="text-xs">
+            <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Write Select vs. Reject Feedback for Student ▾</summary>
+            <div class="mt-2 space-y-2 pt-2 border-t border-slate-200">
+              <select id="p-verdict-${a.id}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="" ${!a.verdict ? 'selected' : ''}>Choose verdict...</option>
+                <option value="Select" ${a.verdict === 'Select' ? 'selected' : ''}>Would Select</option>
+                <option value="Needs Work" ${a.verdict === 'Needs Work' ? 'selected' : ''}>Borderline / Needs Work</option>
+                <option value="Reject" ${a.verdict === 'Reject' ? 'selected' : ''}>Would Reject</option>
+              </select>
+              <textarea id="p-sel-${a.id}" rows="2" placeholder="Why a company WOULD select this candidate..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs">${a.whySelect || ''}</textarea>
+              <textarea id="p-rej-${a.id}" rows="2" placeholder="Why a company WOULD reject this candidate (gaps/mistakes)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs">${a.whyReject || ''}</textarea>
+              <button onclick="savePartnerFeedback(${a.id}, '${a.studentId || ''}')" class="bg-[#0B132B] text-white font-semibold px-4 py-1.5 rounded-lg text-xs">Send Feedback to Student</button>
+            </div>
+          </details>
         </div>`).join('');
+    }
+
        function renderTalentPool() {
       const q = (document.getElementById('talentSearch')?.value || '').toLowerCase();
       const grid = document.getElementById('talentGrid');
