@@ -1388,6 +1388,35 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
       toast('Feedback sent to student\'s For You page!');
       renderPartnerCalendar();
     }
+    function saveMeetingLink(apptId, stuId) {
+      const input = document.getElementById('p-meet-' + apptId);
+      const raw = (input?.value || '').trim();
+      if (!raw) return toast('Paste a Teams, Zoom, or Google Meet link first.');
+      const url = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+
+      // 1. Save on Partner's calendar
+      const pKey = 'lp_partner_appts_' + currentUser.id;
+      const pList = JSON.parse(localStorage.getItem(pKey) || '[]');
+      const pItem = pList.find(x => x.id === apptId);
+      if (pItem) {
+        pItem.meetLink = url;
+        localStorage.setItem(pKey, JSON.stringify(pList));
+      }
+
+      // 2. Sync to Student's Human Mentors card
+      if (stuId) {
+        const stuKey = 'lp_human_mocks_' + stuId;
+        const stuList = JSON.parse(localStorage.getItem(stuKey) || '[]');
+        const stuItem = stuList.find(x => x.id === apptId);
+        if (stuItem) {
+          stuItem.meetLink = url;
+          localStorage.setItem(stuKey, JSON.stringify(stuList));
+        }
+      }
+
+      toast('Meeting link sent to student!');
+      renderPartnerCalendar();
+    }
 
     function renderPartnerCalendar() {
       if (!currentUser) return;
@@ -1409,6 +1438,12 @@ Keep conversation natural: give concise STAR feedback on answers, answer clarify
             </div>
             <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${a.verdict === 'Select' || a.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : a.verdict === 'Reject' ? 'bg-rose-100 text-rose-800' : 'bg-[#FFF8E1] text-[#0B132B] border border-[#F5B700]/40'}">${a.verdict || a.status}</span>
           </div>
+                    <div class="flex gap-1.5 items-center pt-1">
+            <input id="p-meet-${a.id}" type="url" value="${a.meetLink || ''}" placeholder="Paste Teams / Zoom / Meet link..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] focus:ring-2 focus:ring-[#F5B700] focus:outline-none" />
+            <button onclick="saveMeetingLink(${a.id}, '${a.studentId || ''}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#0B132B] hover:bg-[#1C2541] text-white text-[11px] font-semibold">Save Link</button>
+            ${a.meetLink ? `<a href="${a.meetLink}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#FFF8E1] border border-[#F5B700] text-[#0B132B] text-[11px] font-bold">Open ↗</a>` : ''}
+          </div>
+
           <details class="text-xs">
             <summary class="cursor-pointer font-semibold text-[#1C2541] hover:text-[#F5B700]">Write Select vs. Reject Feedback for Student ▾</summary>
             <div class="mt-2 space-y-2 pt-2 border-t border-slate-200">
